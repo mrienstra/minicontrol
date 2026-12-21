@@ -1,0 +1,3235 @@
+:root {
+      --track-color: #ccc;
+      --bank-saturation: 70%;
+      --bank-lightness: 50%;
+      --primary-color: hsl(0, 70%, 50%);
+      --text-color: #ffffff;
+      --background-color: hsl(var(--primary-color-hue, 0), 10%, 95%);
+      --header-bg: hsl(var(--primary-color-hue, 0), 10%, 95%);
+      --text-primary: #333;
+    }
+    [data-theme="dark"] {
+      --track-color: #555;
+      --bank-lightness: 60%;
+      color-scheme: dark;
+      --background-color: #1a1a1a;
+      --header-bg: #1a1a1a;
+      --text-primary: #e0e0e0;
+      --primary-color: hsl(var(--primary-color-hue, 0), 70%, 60%);
+      --text-color: #000000;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+    }
+    .status-header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      background-color: var(--header-bg);
+      color: var(--text-primary);
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .title-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    #notification-bubble {
+      padding: 10px 10px;
+      background: lightgreen;
+      color: darkgreen;
+      border: 3px solid green;
+      border-radius: 20px;
+      font-size: 1.1em;
+      font-weight: bold;
+      display: none;
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+    }
+    [data-theme="dark"] #notification-bubble.connected {
+      background: #228b22;
+      border-color: #006400;
+      color: #e0e0e0;
+    }
+    [data-theme="dark"] #notification-bubble.disconnected {
+      background: #8b0000;
+      border-color: #ff4040;
+      color: #e0e0e0;
+    }
+    .connected#notification-bubble {
+      background: lightgreen;
+      border: 3px solid green;
+    }
+    .disconnected#notification-bubble {
+      background: lightcoral;
+      border: 3px solid red;
+      color: #5c0000;
+    }
+    .connected#notification-bubble #dot {
+      margin-right: 8px;
+      font-size: 1.2em;
+      color: green;
+    }
+    [data-theme="dark"] .connected#notification-bubble #dot {
+      margin-right: 8px;
+      font-size: 1.2em;
+      color: lightgreen;
+    }
+    [data-theme="dark"] #dot.connected {
+      color: #00ff00;
+    }
+    [data-theme="dark"] #dot.disconnected {
+      color: #ff4040;
+    }
+    .disconnected#notification-bubble #dot {
+      color: red;
+    }
+    #connection-text {
+      font-size: 1.1em;
+      font-weight: bold;
+      min-width: 0;
+      overflow-wrap: anywhere;   /* a bank's name with no spaces in it wraps rather than widening the page */
+    }
+    /* the header: the toolbar along the top, and under it the drawing and the describe box, side by
+       side where there is room and one above the other where there isn't */
+    #header {
+      margin: 20px 0;
+      padding: 10px;
+      background-color: var(--header-bg);
+      border-radius: 5px;
+      color: var(--text-primary);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "toolbar" "map" "describe";
+      align-items: start;
+      gap: 20px;
+    }
+    .controls-container { display: contents; }
+    .toolbar {
+      grid-area: toolbar;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--track-color);
+    }
+    .describe-group { grid-area: describe; }
+    @media screen and (min-width: 1100px) {
+      #header {
+        grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
+        grid-template-areas: "toolbar toolbar" "map describe";
+        column-gap: 32px;
+      }
+    }
+    /* the minichord drawing (controls.js): drawn in the text colour, each control lit in the bank
+       colour where something is set, labelled with what it does and each button with its chord */
+    .minichord-map {
+      grid-area: map;
+      width: 100%;
+      max-width: 1000px;
+      min-width: 0;
+      justify-self: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .map-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .map-layers {
+      display: inline-flex;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1.5px var(--primary-color);
+    }
+    .map-layers button {
+      border-radius: 0;
+      padding: 6px 12px;
+      background: transparent;
+      color: var(--text-primary);
+    }
+    @media (hover: hover) {
+      .map-layers button:hover,
+      .map-row:hover {
+        background: rgba(127, 127, 127, 0.15);
+      }
+    }
+    .map-layers button[aria-pressed="true"] {
+      background: var(--primary-color);
+      color: var(--text-color);
+    }
+    .map-layer-note,
+    .map-hint {
+      margin: 0;
+      font-size: 0.85em;
+      opacity: 0.75;
+    }
+    #map-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      font-family: inherit;
+    }
+    #map-svg .map-body,
+    #map-svg .map-part {
+      fill: none;
+      stroke: var(--text-primary);
+      stroke-width: 2.5;
+      opacity: 0.55;
+    }
+    #map-svg .map-shape {
+      fill: transparent;
+      stroke: var(--text-primary);
+      stroke-width: 3;
+    }
+    #map-svg .map-hit { fill: transparent; }
+    /* a harp plate's touch zones, the piano plate's black keys filled */
+    #map-svg .map-zone {
+      fill: none;
+      stroke: var(--text-primary);
+      stroke-width: 2.5;
+      opacity: 0.55;
+    }
+    #map-svg .map-zone.black {
+      fill: var(--text-primary);
+      fill-opacity: 0.35;
+    }
+    #map-svg .map-tick {
+      stroke: var(--text-primary);
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+    #map-svg .map-led { fill: var(--primary-color); }
+    #map-svg .map-ctl,
+    #map-svg .map-label {
+      cursor: pointer;
+      outline: none;
+    }
+    #map-svg .map-ctl.assigned .map-shape {
+      stroke: var(--primary-color);
+      stroke-width: 6;
+      fill: var(--primary-color);
+      fill-opacity: 0.18;
+    }
+    #map-svg .map-ctl:focus-visible .map-shape {
+      fill: var(--primary-color);
+      fill-opacity: 0.35;
+    }
+    @media (hover: hover) {
+      #map-svg .map-ctl:hover .map-shape {
+        fill: var(--primary-color);
+        fill-opacity: 0.35;
+      }
+    }
+    #map-svg .map-ctl:focus-visible .map-shape { stroke-width: 9; }
+    #map-svg .map-shape.pressed {
+      fill: var(--primary-color);
+      fill-opacity: 1;
+    }
+    #map-svg .map-chord,
+    #map-svg .map-glyph {
+      fill: var(--text-primary);
+      font-weight: bold;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    #map-svg .map-glyph { font-size: 30px; }
+    /* the harp's strings, each named on the plate, and the chord they are shown for */
+    #map-svg .map-string,
+    #map-svg .map-string-mode {
+      fill: var(--text-primary);
+      font-size: 31px;
+      font-weight: bold;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    #map-svg .map-string-mode {
+      font-size: 24px;
+      font-weight: normal;
+      opacity: 0.7;
+    }
+    /* the bent board's touch areas: what each moves, written on it */
+    #map-svg .map-bent-word {
+      fill: var(--text-primary);
+      font-size: 24px;
+      dominant-baseline: central;
+    }
+    #map-svg .map-ctl:not(.assigned) .map-bent-word { opacity: 0.5; }
+    /* the joystick piano's stick and buttons: what each does, written by it */
+    #map-svg .map-joy-word {
+      fill: var(--text-primary);
+      font-size: 20px;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    #map-svg .map-joy-word.unset { opacity: 0.5; }
+    #map-svg .map-string-for {
+      fill: var(--text-primary);
+      font-size: 26px;
+      text-anchor: middle;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    #map-svg .map-shape.previewed {
+      fill: var(--primary-color);
+      fill-opacity: 0.3;
+    }
+    #map-svg .map-lead {
+      fill: none;
+      stroke: var(--text-primary);
+      stroke-width: 2;
+      opacity: 0.35;
+    }
+    #map-svg .map-name {
+      fill: var(--text-primary);
+      font-size: 34px;
+      opacity: 0.7;
+    }
+    #map-svg .map-value {
+      fill: var(--text-primary);
+      font-size: 44px;
+      font-weight: bold;
+    }
+    #map-svg .map-label.unset .map-value {
+      font-weight: normal;
+      opacity: 0.5;
+    }
+    @media (hover: hover) { #map-svg .map-label:hover .map-value { text-decoration: underline; } }
+    /* on a phone the labels are this list, under the drawing */
+    .map-list {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .map-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 2px;
+      border-top: 1px solid var(--track-color);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text-primary);
+      text-align: left;
+    }
+    .map-row-name {
+      flex-shrink: 0;
+      font-weight: bold;
+    }
+    .map-row-value {
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .map-row.unset .map-row-value { opacity: 0.55; }
+    /* the controls sheet: what one control does, on each layer, to change */
+    .controls-sheet { width: min(640px, calc(100vw - 32px)); }
+    .controls-sheet-where {
+      margin: 2px 0 0;
+      font-size: 0.85em;
+      opacity: 0.7;
+    }
+    .controls-sheet-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-bottom: 18px;
+    }
+    .cs-intro {
+      margin: 6px 0 12px;
+      line-height: 1.45;
+    }
+    .cs-offline {
+      margin: 6px 0;
+      padding: 6px 10px;
+      border-radius: 5px;
+      background: rgba(127, 127, 127, 0.15);
+      font-size: 0.9em;
+    }
+    .cs-layers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      column-gap: 18px;
+    }
+    .cs-layer,
+    .cs-extra {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 0;
+      border-top: 1px solid var(--track-color);
+    }
+    .cs-layer h3,
+    .cs-extra h3 {
+      margin: 0;
+      font-size: 0.85em;
+      opacity: 0.75;
+    }
+    .cs-layer.live h3 { opacity: 1; }
+    .cs-target {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+    }
+    .cs-picker {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px;
+      border: 1px solid var(--track-color);
+      border-radius: 6px;
+    }
+    .cs-search {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+    }
+    .cs-options {
+      display: flex;
+      flex-direction: column;
+      max-height: 40dvh;
+      overflow-y: auto;
+    }
+    .cs-group {
+      margin: 8px 4px 2px;
+      font-size: 0.75em;
+      opacity: 0.65;
+    }
+    .cs-option {
+      padding: 6px 8px;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-primary);
+      text-align: left;
+    }
+    .cs-option:focus-visible {
+      background: rgba(127, 127, 127, 0.15);
+    }
+    @media (hover: hover) {
+      .cs-option:hover { background: rgba(127, 127, 127, 0.15); }
+    }
+    .cs-option.current {
+      font-weight: bold;
+      box-shadow: inset 3px 0 0 var(--primary-color);
+    }
+    .cs-empty { margin: 6px 4px; opacity: 0.7; }
+    .cs-label {
+      font-size: 0.85em;
+      opacity: 0.8;
+    }
+    .cs-slider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cs-slider input {
+      flex: 1;
+      min-width: 0;
+    }
+    .cs-slider output {
+      min-width: 3.5em;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .cs-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .controls-sheet select { padding: 6px; max-width: 100%; }
+    .controls-sheet :disabled { opacity: 0.5; cursor: not-allowed; }
+    .cs-note {
+      margin: 0;
+      font-size: 0.85em;
+      line-height: 1.4;
+      opacity: 0.75;
+    }
+    .cs-fixed { margin: 0; font-weight: bold; }
+    /* the page's sheets (chord, harp, rhythm, tuning and the rest): each a section of settings, open
+       and without its own title or panel */
+    @media screen and (min-width: 601px) {
+      #parameters > [popover] { width: min(720px, calc(100vw - 32px)); }
+    }
+    #parameters [popover] details.sheet-section {
+      width: auto !important;
+      max-width: none;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: visible;
+      background: none;
+      border: none;
+      box-shadow: none;
+    }
+    #parameters [popover] details.sheet-section > summary { display: none; }
+    #parameters [popover] details.sheet-section > div { padding: 0 !important; }
+    .sheet-quick:empty { display: none; }
+    /* a setting shown again in another sheet, as a row like the sheet's own */
+    .sheet-quick-rows .quick-row {
+      display: flex;
+      align-items: center;
+      margin: 8px 0;
+    }
+    .sheet-quick-rows .cs-label {
+      width: 150px;
+      font-size: inherit;
+      font-weight: bold;
+      opacity: 1;
+    }
+    #parameters .sheet-quick.sheet-quick-rows select {
+      width: 150px;
+      flex: 1 1 90px;
+      min-width: 0;
+      max-width: 150px;
+      padding: 5px;
+      margin: 0 8px;
+    }
+    .sheet-quick-rows .cs-note { max-width: 320px; }
+    /* a setting no voice chosen now uses (controls.js, refreshUnheard): faded, and still there to set */
+    #parameters .unheard {
+      opacity: 0.4;
+      transition: opacity 0.15s;
+    }
+    #parameters .unheard:focus-within { opacity: 0.75; }
+    @media (hover: hover) { #parameters .unheard:hover { opacity: 0.75; } }
+    .voice-legend { max-width: 320px; margin-top: 8px !important; }
+    @media screen and (max-width: 600px) {
+      .sheet-quick-rows .cs-label { flex: none; width: 112px; }
+      #parameters .sheet-quick.sheet-quick-rows select {
+        flex: 1 1 auto;
+        max-width: none;
+        margin: 0 6px;
+      }
+    }
+    /* the page's rule for a dropdown in a row of settings stretches it down a column here */
+    #parameters .sheet-quick select {
+      flex: none;
+      max-width: 100%;
+    }
+    /* every setting at once: the sheets laid out in the page's grid, as its sections used to be,
+       and the controls' own section with them */
+    #parameters:not(.show-all) .every-only { display: none; }
+    #parameters.show-all > [popover]:not(:popover-open) {
+      position: static;
+      inset: auto;
+      display: flex;
+      flex-direction: column;
+      width: auto;
+      height: auto;
+      max-height: none;
+      margin: 0;
+      padding: 8px;
+      overflow: visible;
+      box-shadow: none;
+    }
+    #parameters.show-all > [popover]:not(:popover-open) .settings-close { display: none; }
+    #parameters.show-all > [popover]:not(:popover-open) .controls-sheet-body { overflow: visible; }
+    /* settings drawn as a picture to drag (envelope.js, filters.js), their rows folded under it */
+    .picture {
+      margin: 6px 0 14px;
+      max-width: 460px;
+    }
+    .pic-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+      overflow: visible;
+    }
+    .pic-floor,
+    .pic-key {
+      stroke: var(--text-primary);
+      stroke-width: 1;
+      opacity: 0.3;
+    }
+    .pic-key { stroke-dasharray: 3 4; }
+    .pic-tag {
+      fill: var(--text-primary);
+      font-size: 11px;
+      text-anchor: middle;
+      opacity: 0.6;
+    }
+    .pic-fill {
+      fill: var(--primary-color);
+      fill-opacity: 0.18;
+    }
+    .pic-line {
+      fill: none;
+      stroke: var(--primary-color);
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+    }
+    .pic-hit { fill: transparent; }
+    .pic-dot {
+      fill: var(--background-color);
+      stroke: var(--primary-color);
+      stroke-width: 2.5;
+    }
+    .pic-handle {
+      cursor: grab;
+      outline: none;
+    }
+    .pic-handle:focus-visible .pic-dot,
+    .pic-handle.held .pic-dot {
+      fill: var(--primary-color);
+    }
+    @media (hover: hover) {
+      .pic-handle:hover .pic-dot { fill: var(--primary-color); }
+    }
+    .pic-handle:focus-visible .pic-dot { stroke-width: 5; }
+    .pic-svg.off .pic-handle { cursor: default; }
+    .pic-svg.off .pic-line { stroke: var(--text-primary); opacity: 0.5; }
+    .pic-svg.off .pic-fill { fill: var(--text-primary); fill-opacity: 0.08; }
+    .pic-values {
+      margin: 4px 0 6px;
+      font-size: 0.85em;
+    }
+    /* a plain fold, not one of the themes' framed panels */
+    #parameters details.exact-values {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: none !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    #parameters details.exact-values::before { content: none !important; }
+    .exact-values > summary {
+      cursor: pointer;
+      font-size: 0.85em;
+      opacity: 0.75;
+    }
+    /* the effects as pedals (pedals.js): a card each, side by side */
+    .pedal-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(212px, 1fr));
+      gap: 10px;
+      margin: 8px 0 16px;
+    }
+    .pedal.picture {
+      max-width: none;
+      margin: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--track-color);
+      border-radius: 8px;
+    }
+    .pedal-off .dials,
+    .pedal-off .pedal-choice { opacity: 0.4; }
+    .pedal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .pedal-title { font-weight: bold; }
+    .pedal-switch {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85em;
+    }
+    .dials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+    }
+    .dial {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 56px;
+      cursor: ns-resize;
+      touch-action: none;
+      outline: none;
+      user-select: none;
+    }
+    .dial[tabindex="-1"] { cursor: default; }
+    .dial svg {
+      width: 44px;
+      height: 44px;
+      overflow: visible;
+    }
+    .dial-track,
+    .dial-value {
+      fill: none;
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+    .dial-track { stroke: var(--track-color); }
+    .dial-value { stroke: var(--primary-color); }
+    .dial-tick {
+      stroke: var(--text-primary);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+    .dial:focus-visible svg,
+    .dial.held svg {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+      border-radius: 50%;
+    }
+    .dial-value-text {
+      font-size: 0.8em;
+      font-variant-numeric: tabular-nums;
+    }
+    .dial-label {
+      font-size: 0.75em;
+      opacity: 0.7;
+    }
+    .pedal-choice {
+      display: flex;
+      gap: 4px;
+      margin-top: 8px;
+    }
+    .pedal-choice button,
+    .pedal-link {
+      padding: 4px 8px;
+      font-size: 0.8em;
+      background: transparent;
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--track-color);
+    }
+    .pedal-choice button[aria-checked="true"] {
+      background: var(--primary-color);
+      color: var(--text-color);
+      box-shadow: none;
+    }
+    .pedal-link {
+      margin-top: 8px;
+      box-shadow: none;
+      text-decoration: underline;
+    }
+    /* a waveform as a row of its pictures (waveforms.js), in place of its dropdown */
+    #parameters select.wave-select { display: none; }
+    .wave-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      flex: 1 1 200px;
+      min-width: 0;
+      margin: 0 8px;
+    }
+    .wave {
+      width: 34px;
+      height: 26px;
+      padding: 3px;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--track-color);
+    }
+    .wave svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .wave path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    @media (hover: hover) { .wave:hover { background: rgba(127, 127, 127, 0.15); } }
+    .wave[aria-checked="true"] {
+      background: var(--primary-color);
+      color: var(--text-color);
+      box-shadow: none;
+    }
+    .wave:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    /* a setting the search found, pointed at for a moment */
+    #parameters .found {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+    /* the pedals: what the instrument has no button for, under the drawing */
+    .map-pedals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .map-pedal {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 7em;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .map-pedal-name { font-weight: bold; }
+    .map-pedal-value {
+      font-size: 0.8em;
+      opacity: 0.85;
+    }
+    .map-pedal-value:empty { display: none; }
+    /* finding a setting by name, and showing every setting */
+    .settings-finder {
+      display: grid;
+      grid-template-columns: minmax(0, 520px) auto;
+      justify-content: start;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 20px;
+    }
+    #finder-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border: 1px solid var(--track-color);
+      border-radius: 5px;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      font: inherit;
+    }
+    #show-every-setting[aria-pressed="false"] {
+      background: transparent;
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1.5px var(--primary-color);
+    }
+    .finder-results {
+      grid-column: 1 / -1;
+      max-width: 620px;
+      margin: 0;
+      padding: 4px;
+      list-style: none;
+      border: 1px solid var(--track-color);
+      border-radius: 6px;
+    }
+    .finder-result {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-primary);
+      text-align: left;
+    }
+    .finder-result:focus-visible {
+      background: rgba(127, 127, 127, 0.15);
+    }
+    @media (hover: hover) {
+      .finder-result:hover { background: rgba(127, 127, 127, 0.15); }
+    }
+    .finder-where {
+      font-size: 0.85em;
+      opacity: 0.65;
+      text-align: right;
+    }
+    .cs-dim { font-weight: normal; opacity: 0.6; }
+    /* the toolbar: a few small labelled groups, wrapping as the window narrows */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 14px 28px;
+    }
+    .tool-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .tool-label {
+      margin: 0;
+      font-size: 0.75em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+    .tool-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .looper-buttons button {
+      min-width: 2.4em;
+    }
+    /* the live sound's name, beside the bank it would be saved into: as wide as the name, so the
+       whole of it shows (the size index.js sets is for browsers without field-sizing) */
+    #preset-name {
+      field-sizing: content;
+      min-width: 8em;
+      /* the page's margins and the toolbar's padding off the window, which its box grows with */
+      max-width: calc(100vw - 48px);
+      box-sizing: border-box;
+      padding: 7px 8px;
+      border: 1px solid var(--track-color);
+      border-radius: 5px;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      font: inherit;
+    }
+    #preset-name:focus {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 1px;
+    }
+    #preset-name.inactive {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    /* symbols drawn from a system font, which every theme's own font may not have */
+    .glyph {
+      font-family: system-ui, "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif;
+      font-size: max(1.15em, 13px);
+      line-height: 1;
+    }
+    .describe-group { min-width: 0; }
+
+    /* the settings button, at the right of the title */
+    .status-header .settings-toggle {
+      margin-left: auto;
+      align-self: flex-start;
+      padding: 8px 14px;
+      font-size: 1em;
+      white-space: nowrap;
+    }
+
+    /* the settings drawer: a panel down the right, over a dimmed page */
+    .settings-drawer {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(400px, 100vw);
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.3);
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+    .settings-drawer::backdrop {
+      background-color: rgba(0, 0, 0, 0.45);
+    }
+    .settings-panel {
+      min-height: 100%;
+      padding: 18px 22px 28px;
+      box-sizing: border-box;
+    }
+    .settings-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .settings-head h2 {
+      margin: 0;
+      font-size: 1.3em;
+    }
+    .settings-close {
+      padding: 6px 10px;
+    }
+    .settings-section {
+      padding: 16px 0;
+      border-top: 1px solid var(--track-color);
+    }
+    .settings-head + .settings-section {
+      border-top: none;
+    }
+    .settings-section > .tool-label {
+      margin-bottom: 10px;
+    }
+    .settings-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .settings-buttons button {
+      width: 100%;
+      text-align: left;
+    }
+    .settings-hint {
+      margin: 0 0 10px;
+      font-size: 0.85em;
+      line-height: 1.4;
+      opacity: 0.7;
+    }
+    /* the reset buttons erase banks, so on light and dark they are outlined in red, never the bank
+       colour (index.js paints active buttons inline, hence !important); themes keep their own */
+    html:not([data-themed]):not([data-theme="arcade"]) .settings-danger button.active {
+      background-color: transparent !important;
+      color: #c62828 !important;
+      box-shadow: inset 0 0 0 1.5px #c62828;
+    }
+    @media (hover: hover) {
+      html:not([data-themed]):not([data-theme="arcade"]) .settings-danger button.active:hover {
+        background-color: rgba(198, 40, 40, 0.08) !important;
+      }
+    }
+    [data-theme="dark"] .settings-danger button.active {
+      color: #ff7070 !important;
+      box-shadow: inset 0 0 0 1.5px #ff7070 !important;
+    }
+    /* the minishop: a card over the dimmed page, its list scrolling between the title and the
+       save button; on a phone, the whole screen */
+    .minishop-sheet {
+      width: min(560px, calc(100vw - 32px));
+      max-height: 85dvh;
+      margin: auto;
+      padding: 18px 22px 0;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      box-sizing: border-box;
+      flex-direction: column;
+    }
+    .minishop-sheet:popover-open {
+      display: flex;
+    }
+    .minishop-sheet::backdrop {
+      background-color: rgba(0, 0, 0, 0.45);
+    }
+    /* bank sets (banksets.js): your twelve beside the sets to take them from */
+    .banksets-sheet { width: min(980px, calc(100vw - 32px)); }
+    .banksets-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    .bs-layout {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) minmax(0, 1.6fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .bs-mine-panel {
+      position: sticky;
+      top: 0;
+    }
+    .bs-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .banksets-sheet h3 {
+      margin: 10px 0 6px;
+      font-size: 1em;
+    }
+    .bs-note {
+      margin: 0 0 8px;
+      font-size: 0.85em;
+      line-height: 1.4;
+      opacity: 0.75;
+    }
+    .bs-quiet,
+    .banksets-sheet .bs-quiet {
+      padding: 2px 4px;
+      background: transparent;
+      color: var(--text-primary);
+      text-decoration: underline;
+      font-size: 0.85em;
+    }
+    .bs-mine {
+      list-style: none;
+      margin: 0 0 8px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .bs-slot {
+      position: relative;
+      border: 1px solid var(--track-color);
+      border-radius: 6px;
+    }
+    .bs-slot.kept { border-style: dashed; }
+    .bs-slot.picked { outline: 2px solid var(--primary-color); outline-offset: 1px; }
+    .bs-slot.over { background: rgba(127, 127, 127, 0.18); }
+    .bs-slot-pick {
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      align-items: center;
+      column-gap: 6px;
+      width: 100%;
+      padding: 6px 22px 6px 6px;
+      background: transparent;
+      color: var(--text-primary);
+      text-align: left;
+    }
+    .bs-num {
+      grid-row: span 2;
+      font-weight: bold;
+      min-width: 1.4em;
+      text-align: right;
+    }
+    .bs-slot-pick .bank-swatch { grid-row: span 2; }
+    .bs-slot-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bs-slot.kept .bs-slot-name { opacity: 0.6; }
+    .bs-slot-pick .bs-empty { visibility: hidden; }
+    .bs-slot-from {
+      grid-column: 3;
+      font-size: 0.75em;
+      opacity: 0.65;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bs-x {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      padding: 0 5px;
+      background: transparent;
+      color: var(--text-primary);
+      opacity: 0.6;
+    }
+    .bs-set {
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--track-color);
+      border-radius: 8px;
+    }
+    .bs-set-head h4 {
+      margin: 6px 0 0;
+      font-size: 1em;
+    }
+    .bs-swatches {
+      display: flex;
+      gap: 3px;
+    }
+    .bs-swatches .bank-swatch {
+      width: 14px;
+      height: 6px;
+      border-radius: 2px;
+    }
+    .bs-by {
+      font-size: 0.8em;
+      opacity: 0.7;
+    }
+    .bs-about {
+      margin: 6px 0;
+      font-size: 0.85em;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .bs-set.open .bs-about { -webkit-line-clamp: unset; }
+    .bs-warn {
+      margin: 6px 0;
+      font-size: 0.8em;
+      color: var(--primary-color);
+    }
+    .bs-set-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bs-presets {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+    }
+    .bs-preset {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-top: 1px solid var(--track-color);
+      cursor: grab;
+    }
+    .bs-preset-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .bs-preset-name { font-weight: bold; }
+    .bs-preset-blurb {
+      font-size: 0.8em;
+      opacity: 0.7;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bs-preset button { padding: 4px 8px; }
+    .banksets-foot {
+      padding: 10px 0 14px;
+      border-top: 1px solid var(--track-color);
+    }
+    .banksets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .banksets-summary {
+      flex: 1 1 200px;
+      font-size: 0.9em;
+    }
+    .bs-save {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 10px;
+      max-width: 520px;
+    }
+    .bs-save label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.85em;
+    }
+    .bs-save input,
+    .bs-save textarea {
+      padding: 6px 8px;
+      border: 1px solid var(--track-color);
+      border-radius: 5px;
+      background: var(--background-color);
+      color: var(--text-primary);
+      font: inherit;
+    }
+    .bs-save-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    @media screen and (max-width: 700px) {
+      .bs-layout { grid-template-columns: minmax(0, 1fr); }
+      .bs-mine-panel { position: static; }
+    }
+    .minishop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .minishop-head h2 {
+      margin: 0;
+      font-size: 1.3em;
+    }
+    .minishop-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      margin: 0 -22px;
+      padding: 0 22px;
+    }
+    .minishop-list h3 {
+      margin: 14px 0 4px;
+      font-size: 0.85em;
+      font-weight: normal;
+      text-transform: lowercase;
+      opacity: 0.7;
+    }
+    .minishop-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-top: 1px solid var(--track-color);
+    }
+    .minishop-item.loaded .minishop-by::after {
+      content: " · loaded";
+      font-weight: bold;
+    }
+    .minishop-text {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.35;
+    }
+    .minishop-name {
+      font-weight: bold;
+    }
+    .minishop-by,
+    .minishop-about {
+      font-size: 0.85em;
+      opacity: 0.75;
+    }
+    .minishop-about {
+      display: block;
+    }
+    .minishop-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 -22px;
+      padding: 12px 22px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--track-color);
+    }
+    .minishop-loaded {
+      font-size: 0.9em;
+      opacity: 0.75;
+    }
+    .minishop-save {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    #minishop-bank {
+      max-width: 12em;
+      text-overflow: ellipsis;
+      padding: 8px;
+      border: 1px solid var(--track-color);
+      border-radius: 5px;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    @media screen and (max-width: 600px) {
+      .minishop-sheet {
+        width: 100vw;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
+        padding: 12px 16px 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .minishop-list,
+      .minishop-foot {
+        margin: 0 -16px;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    /* how to connect, a section that opens on its own while no minichord is connected */
+    #connection-help summary {
+      cursor: pointer;
+      width: fit-content;
+    }
+    #connection-help ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+    /* the disconnected bubble opens the drawer at the connection help */
+    #notification-bubble.disconnected {
+      cursor: pointer;
+    }
+    /* a link beside a group's label, in the label's size but not its capitals */
+    .tool-link {
+      margin-left: 6px;
+      font-weight: 400;
+      letter-spacing: normal;
+      text-transform: none;
+      color: inherit;
+      white-space: nowrap;
+    }
+    .settings-drawer .talk-slot .describe-line {
+      margin-top: 0;
+    }
+    .settings-drawer .talk-row {
+      margin-top: 0;
+    }
+    button {
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      background-color: var(--primary-color);
+      color: var(--text-color);
+      cursor: pointer;
+      transition: opacity 0.2s, background-color 0.2s;
+    }
+    /* hover only where there is a pointer that hovers: on a touch screen a :hover stays on whatever
+       was tapped last, until the next tap lands somewhere else */
+    @media (hover: hover) {
+      button:hover {
+        background-color: hsl(var(--primary-color-hue, 0), 70%, 45%);
+      }
+      [data-theme="dark"] button:hover {
+        background-color: hsl(var(--primary-color-hue, 0), 70%, 55%);
+      }
+    }
+    button.inactive {
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: not-allowed;
+      background-color: #ccc;
+    }
+    [data-theme="dark"] button.inactive {
+      background-color: #555;
+    }
+    button.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #bank_number_selection {
+      /* the options carry the banks' names: a long one is cut off rather than widening the toolbar */
+      max-width: 16em;
+      text-overflow: ellipsis;
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      background-color: var(--primary-color);
+      color: var(--text-color);
+      cursor: pointer;
+    }
+    @media (hover: hover) {
+      #bank_number_selection:hover {
+        background-color: hsl(var(--primary-color-hue, 0), 70%, 40%);
+      }
+      [data-theme="dark"] #bank_number_selection:hover {
+        background-color: hsl(var(--primary-color-hue, 0), 70%, 55%);
+      }
+    }
+    #bank_number_selection.inactive {
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: not-allowed;
+      background-color: #ccc;
+    }
+    [data-theme="dark"] #bank_number_selection.inactive {
+      background-color: #555;
+    }
+    #bank_number_selection.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 150px;
+      height: 6px;
+      border-radius: 5px;
+      background: linear-gradient(to right, var(--primary-color, hsl(0, 70%, 50%)) 0%, var(--primary-color, hsl(0, 70%, 50%)) 0%, #ccc 0%, #ccc 100%);
+      outline: none;
+      transition: opacity 0.2s;
+    }
+    [data-theme="dark"] input[type="range"] {
+      background: linear-gradient(to right, var(--primary-color) 0%, var(--primary-color) 0%, #555 0%, #555 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 5px;
+      background: linear-gradient(to right, var(--primary-color, hsl(0, 70%, 50%)) 0%, var(--primary-color, hsl(0, 70%, 50%)) 0%, #ccc 0%, #ccc 100%);
+    }
+    [data-theme="dark"] input[type="range"]::-moz-range-track {
+      background: linear-gradient(to right, var(--primary-color) 0%, var(--primary-color) 0%, #555 0%, #555 100%);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      cursor: pointer;
+    }
+    input[type="range"].inactive {
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: not-allowed;
+      background: #ccc;
+    }
+    [data-theme="dark"] input[type="range"].inactive {
+      background: #555;
+    }
+    input[type="range"].active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    input[type="checkbox"].inactive {
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+    input[type="checkbox"].active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    select.inactive {
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: not-allowed;
+      background-color: #ccc;
+    }
+    [data-theme="dark"] select.inactive {
+      background-color: #555;
+    }
+    select.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    /* the value boxes beside the sliders: their colours live here rather than inline, so
+       the dark theme can set its own (an inline light background left dark mode's
+       white text on near-white) */
+    input[type="number"] {
+      background-color: hsl(var(--primary-color-hue, 0), 10%, 95%);
+      color: #333;
+    }
+    [data-theme="dark"] input[type="number"] {
+      background-color: #333;
+      color: #e0e0e0;
+    }
+    input[type="number"].inactive {
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: not-allowed;
+      background-color: #ccc;
+    }
+    [data-theme="dark"] input[type="number"].inactive {
+      background-color: #555;
+    }
+    input[type="number"].active {
+      opacity: 1;
+      pointer-events: auto;
+      background-color: hsl(var(--primary-color-hue, 0), 10%, 95%);
+    }
+    [data-theme="dark"] input[type="number"].active {
+      background-color: #333;
+    }
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+    [data-theme="dark"] a {
+      color: hsl(var(--primary-color-hue, 0), 70%, 60%);
+    }
+    @media (hover: hover) {
+      a:hover {
+        text-decoration: underline;
+      }
+      details summary:hover {
+        color: var(--primary-color);
+      }
+    }
+    input[type="text"][readonly] {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+    }
+    /* Default single-column layout for smartphones */
+    #parameters {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    details {
+      width: 100%;
+      margin: 0;
+      padding: 8px;
+      border: none;
+      border-radius: none;
+      box-sizing: border-box;
+    }
+    /* Three-column grid layout for larger screens */
+    @media screen and (min-width: 768px) {
+      #parameters {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px;
+        width: 100%;
+        max-width: 1600px;
+        margin: 0 auto;
+      }
+      details {
+        width: 100%;
+        max-width: 450px;
+        margin: 0;
+        padding: 8px;
+        box-sizing: border-box;
+        overflow-x: auto;
+      }
+      /* Fallback for older browsers */
+      @supports not (display: grid) {
+        #parameters {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 30px;
+        }
+        details {
+          flex: 1 1 calc(33.33% - 30px);
+          max-width: 400px;
+          box-sizing: border-box;
+        }
+      }
+    }
+    /* custom scale: one checkbox per chromatic degree, in two rows of six */
+    .degree-row {
+      display: grid;
+      grid-template-columns: repeat(6, auto);
+      gap: 2px 6px;
+      margin: 0 8px;
+    }
+    .degree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.8em;
+    }
+    /* the label of the value a double tap applies, when its target is a dropdown */
+    .option-hint {
+      margin-left: 6px;
+      font-size: 0.85em;
+      opacity: 0.8;
+      white-space: nowrap;
+    }
+    /* each section fills its column (the generated markup asks for fit-content, which on a
+       laptop-width window ran the sections into each other), and in a row the slider is what
+       gives way, so a row always fits its section */
+    #parameters details {
+      width: auto !important;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    #parameters div[style*="display: flex"] > label {
+      flex-shrink: 0;
+    }
+    #parameters input[type="range"] {
+      width: auto !important;
+      flex: 1 1 60px;
+      min-width: 0;
+      max-width: 150px;
+    }
+    #parameters select {
+      width: auto !important;
+      flex: 1 1 90px;
+      min-width: 0;
+      max-width: 150px;
+    }
+    /* two columns until there is room for three */
+    @media screen and (min-width: 768px) and (max-width: 1279px) {
+      #parameters {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+    /* phones: a narrower label too */
+    @media screen and (max-width: 767px) {
+      #parameters div[style*="display: flex"] > label {
+        width: 120px !important;
+      }
+      .degree-row {
+        grid-template-columns: repeat(4, auto);
+      }
+    }
+    #theme-select {
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      background-color: var(--primary-color);
+      color: var(--text-color);
+      cursor: pointer;
+    }
+    /* a theme's tagline under the title: one line while disconnected, another once connected */
+    .theme-tagline { display: none; }
+    .theme-tagline .on { display: none; }
+    .status-header:has(#notification-bubble.connected) .theme-tagline .on { display: inline; }
+    .status-header:has(#notification-bubble.connected) .theme-tagline .off { display: none; }
+
+    /* The bank sheet: every bank read off the minichord, to move them around,
+       set one setting in all of them, or stage a profile. Drawn from the page's
+       own colours, so each theme carries it. */
+    .bank-sheet {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background-color: rgba(0, 0, 0, 0.45);
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 4vh max(16px, 3vw);
+      box-sizing: border-box;
+    }
+    .bank-sheet.open {
+      display: flex;
+    }
+    .bank-sheet-card {
+      background: var(--background-color);
+      color: var(--text-primary);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 1240px;
+      padding: 20px 24px;
+      box-sizing: border-box;
+      outline: none;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+    .bank-sheet-card h5 {
+      margin: 14px 0 6px;
+      font-size: 1.1em;
+    }
+    .bank-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bank-sheet-head h5 {
+      margin: 0;
+      font-size: 1.5em;
+    }
+    .bank-sheet-intro,
+    .bank-status {
+      line-height: 1.35;
+      margin: 8px 0;
+    }
+    .bank-status:empty {
+      display: none;
+    }
+    .bank-sheet-stale {
+      line-height: 1.35;
+      margin: 8px 0;
+      padding: 8px;
+      border-radius: 5px;
+      border: 2px solid orange;
+    }
+    .bank-btn {
+      white-space: nowrap;
+    }
+    .bank-btn.primary {
+      font-weight: bold;
+    }
+    .bank-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    .bank-btn.bank-x {
+      background: none !important;
+      color: var(--text-primary) !important;
+      font-size: 1.3em;
+      padding: 0 6px;
+    }
+    /* outlined: still plainly a button, but the filled ones (stage, write) are what move things along */
+    .bank-btn.secondary {
+      background: transparent !important;
+      color: var(--text-primary) !important;
+      border: 2px solid var(--primary-color) !important;
+      box-shadow: none !important;
+      padding: 6px 10px;
+    }
+    @media (hover: hover) {
+      .bank-btn.secondary:hover:not(:disabled) {
+        background: var(--track-color) !important;
+      }
+    }
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .bank-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid var(--track-color);
+      border-radius: 5px;
+      padding: 5px;
+      cursor: grab;
+      min-width: 0;
+    }
+    .bank-cell.dirty {
+      border-style: dashed;
+      border-color: var(--primary-color);
+    }
+    .bank-cell.dragging {
+      opacity: 0.4;
+    }
+    .bank-cell.over {
+      outline: 2px solid var(--text-primary);
+    }
+    .bank-swatch {
+      flex: 0 0 auto;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid var(--text-primary);
+    }
+    /* the number is a button, which picks the bank up to move it with a tap; drawn as the plain
+       number it was, over the themes' buttons */
+    .bank-cell .bank-num {
+      flex: 0 0 1.8em;
+      padding: 2px 0 !important;
+      border: none !important;
+      border-radius: 4px;
+      background: none !important;
+      box-shadow: none !important;
+      transform: none !important;
+      color: var(--text-primary) !important;
+      font: inherit;
+      font-weight: bold;
+      text-align: left;
+      text-transform: none;
+    }
+    @media (hover: hover) {
+      .bank-cell .bank-num:hover {
+        text-decoration: underline;
+      }
+    }
+    .bank-cell.picked {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 1px;
+    }
+    .bank-grid.picking .bank-cell:not(.picked) {
+      cursor: pointer;
+    }
+    .bank-name {
+      flex: 1;
+      min-width: 0;
+      text-overflow: ellipsis;
+      font: inherit;
+      border: none !important;
+      border-bottom: 1px solid transparent !important;
+      background: transparent !important;
+      color: var(--text-primary);
+      padding: 0;
+    }
+    .bank-name:focus {
+      outline: none;
+      border-bottom-color: var(--text-primary) !important;
+    }
+    /* what you change on the left, what is staged on the right; stacked when the window is narrow */
+    .bank-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      column-gap: 32px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .bank-layout {
+        grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
+      }
+      /* the staged list stays beside whatever you are changing, scrolling on its own when long */
+      .bank-side {
+        position: sticky;
+        top: 0;
+        max-height: calc(92vh - 110px);
+        overflow-y: auto;
+      }
+    }
+    .bank-section {
+      border-top: 1px solid var(--track-color);
+      margin-top: 18px;
+    }
+    .bank-sheet-card h6 {
+      margin: 0;
+      font-size: 1em;
+    }
+    .bank-note {
+      margin: 0 0 8px;
+      line-height: 1.4;
+      opacity: 0.75;
+    }
+    .bank-small {
+      font-size: 0.9em;
+    }
+    .bank-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 6px;
+    }
+    /* everything waiting to be written, drawn the way a changed bank is */
+    .bank-section.bank-staged {
+      border: 2px dashed var(--primary-color);
+      border-radius: 6px;
+      padding: 0 14px 10px;
+    }
+    .bank-staged h5 {
+      margin-top: 12px;
+    }
+    .bank-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 14px 0 6px;
+    }
+    .bank-group-head .bank-btn {
+      font-size: 0.9em;
+      padding: 3px 8px;
+    }
+    .bank-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bank-chip {
+      border: 1px solid var(--track-color);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    /* some theme fonts (the arcade's pixel type) have no arrow */
+    .bank-arrow {
+      font-family: Arial, sans-serif;
+    }
+    /* one staged setting: its name and value on top, where it lives and what it changes below */
+    .bank-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      column-gap: 10px;
+      align-items: baseline;
+      padding: 7px 0;
+      border-top: 1px solid var(--track-color);
+    }
+    .bank-item-name {
+      grid-column: 1;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+    .bank-item-val {
+      grid-column: 2;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .bank-item .bank-x {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      align-self: center;
+    }
+    .bank-item-sub {
+      grid-column: 1 / 3;
+      grid-row: 2;
+      font-size: 0.9em;
+      opacity: 0.7;
+      overflow-wrap: anywhere;
+    }
+    /* a saved profile: its name and what you can do with it, then what it sets */
+    .bank-profile {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+      column-gap: 8px;
+      row-gap: 2px;
+      align-items: center;
+      padding: 8px 10px;
+      margin: 6px 0;
+      border: 1px solid var(--track-color);
+      border-radius: 6px;
+    }
+    .bank-profile .bank-item-sub {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .bank-picker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .bank-picker select,
+    .bank-value input[type="number"] {
+      padding: 5px;
+      max-width: 100%;
+    }
+    .bank-picker > select {
+      flex: 1 1 14em;
+      min-width: 0;
+    }
+    .bank-value {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .bank-value select {
+      max-width: 18em;
+    }
+    .bank-value input[type="number"] {
+      width: 6em;
+    }
+    .bank-degrees {
+      display: flex;
+      flex-wrap: wrap;
+      width: 13em;
+      row-gap: 3px;
+    }
+    /* a setting's own switches (bent board options): named, two to a row, each box beside its name */
+    .bank-degrees.bank-flags {
+      width: 22em;
+      max-width: 100%;
+    }
+    .bank-flags .bank-degree {
+      flex: 0 0 50%;
+      flex-direction: row;
+      gap: 4px;
+      text-align: left;
+    }
+    .bank-degree {
+      flex: 0 0 16.66%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.75em;
+      cursor: pointer;
+    }
+    .bank-hint {
+      opacity: 0.7;
+    }
+    /* kept at the foot of the window however far the sheet scrolls; the offset
+       takes back the sheet's own bottom padding, so nothing shows beneath it */
+    .bank-sheet-actions {
+      position: sticky;
+      bottom: -4vh;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 18px -24px -20px;
+      padding: 12px 24px;
+      background: var(--background-color);
+      border-top: 2px solid var(--track-color);
+      border-radius: 0 0 8px 8px;
+    }
+    .bank-sheet-actions .bank-status {
+      flex: 1 1 100%;
+      margin: 0;
+    }
+    .bank-bar-summary {
+      flex: 1 1 10em;
+      font-weight: bold;
+    }
+
+    /* Submenus inside a parameter section. The themes draw every section as a panel, some with
+       !important, so the nested ones are reset here to sit inside their section as plain
+       headings with an indent rule rather than as panels of their own. */
+    /* "details details" outranks the themes' "#parameters details", which loads after this */
+    #parameters details details.submenu {
+      background: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 6px 0 0 !important;
+    }
+    #parameters details details.submenu::before {
+      content: none !important;
+      display: none !important;
+    }
+    #parameters details details.submenu > summary {
+      width: fit-content;
+      cursor: pointer;
+      font-size: 1.25em !important;
+      font-weight: bold;
+      padding: 4px 0;
+    }
+    #parameters details details.submenu > .submenu-body {
+      margin-left: 6px;
+      padding: 0 0 6px 12px;
+      border-left: 2px solid var(--track-color);
+    }
+    /* the first heading in a submenu sits right under its name */
+    #parameters .submenu-body > h3:first-child {
+      margin-top: 10px !important;
+    }
+    /* arcade's section names are small pixel type, so its submenus are smaller still */
+    [data-theme="arcade"] #parameters details details.submenu > summary {
+      font-size: .65rem !important;
+    }
+    /* chiptune's section names are set small, so its submenus follow */
+    [data-theme="chiptune"] #parameters details details.submenu > summary {
+      font-size: 1em !important;
+    }
+    /* in light and dark the headings inside a submenu sit below its name, not above it */
+    html:not([data-themed]):not([data-theme="arcade"]) #parameters .submenu-body > h3 {
+      font-size: 1.1em !important;
+    }
+
+    /* who made it, under the parameters, as on the Minichord Lab pages */
+    #page-footer {
+      margin-top: 34px;
+      padding-top: 14px;
+      border-top: 2px solid var(--text-primary);
+      font-size: .95rem;
+      opacity: .8;
+    }
+    #page-footer p {
+      margin: .2rem 0;
+      max-width: 80ch;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    /* the open list of a dropdown: the page's own colours, so the bank-coloured dropdowns' text
+       (white or black, for the bank colour) is never left on the browser's default list */
+    html:not([data-themed]):not([data-theme="arcade"]) select option,
+    html:not([data-themed]):not([data-theme="arcade"]) select optgroup {
+      background-color: var(--background-color);
+      color: var(--text-primary);
+    }
+    #firmware-note {
+      line-height: 1.35;
+      margin: 0 0 12px;
+      padding: 8px;
+      max-width: 60em;
+      border-radius: 5px;
+      border: 2px solid orange;
+      /* over the minichord drawing, which spills up past its box */
+      position: relative;
+      z-index: 1;
+      background-color: var(--background-color);
+    }
+    [data-needs-firmware] {
+      cursor: help;
+    }
+
+    /* describing a sound or a profile in words (describe.js) */
+    .describe-box {
+      flex: 1 1 100%;
+      max-width: 700px;
+    }
+    .describe-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .describe-input {
+      flex: 1;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 8px;
+      border: 1px solid var(--track-color);
+      border-radius: 5px;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      font: inherit;
+      resize: vertical;
+    }
+    .describe-input:focus {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 1px;
+    }
+    .describe-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .describe-result {
+      margin-top: 6px;
+    }
+    .describe-line {
+      margin: 0 0 4px;
+      font-size: 0.9em;
+      line-height: 1.4;
+      opacity: 0.8;
+    }
+    .describe-unknown, .describe-note {
+      opacity: 0.65;
+    }
+    /* suggestions under the describe box, and what the box is */
+    .describe-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .describe-suggestions .describe-line {
+      margin: 0;
+    }
+    .describe-suggestion, .describe-more {
+      font-size: 0.85em;
+      padding: 3px 8px;
+      border-radius: 12px;
+    }
+    .describe-more {
+      opacity: 0.75;
+    }
+    .describe-disclaimer {
+      margin: 8px 0 4px;
+      font-size: 0.8em;
+      line-height: 1.4;
+      opacity: 0.6;
+    }
+    /* a voice on a loop into the minichord, for the vocoder (talk.js) */
+    .talk-row {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px dashed var(--track-color);
+      border-radius: 5px;
+    }
+    .talk-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .talk-phrase {
+      flex: 1 1 160px;
+      min-width: 0;
+      padding: 6px 8px;
+      border: 1px solid var(--track-color);
+      border-radius: 5px;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      font: inherit;
+    }
+    .talk-status:empty {
+      display: none;
+    }
+    .talk-slot {
+      flex: 1 1 100%;
+      max-width: 700px;
+    }
+    .talk-slot .talk-status {
+      margin-top: 4px;
+    }
+    /* under the vocoder slider in Global Parameters, lined up with the slider */
+    .talk-beside {
+      margin: -2px 0 8px 158px;
+      max-width: 420px;
+    }
+    @media (max-width: 600px) {
+      .talk-beside {
+        margin-left: 0;
+      }
+    }
+    /* the staging area: what the words would change, before anything is sent */
+    .describe-question {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0 8px;
+    }
+    .describe-question .describe-line {
+      margin: 0;
+    }
+    .describe-choice {
+      font-size: 0.85em;
+      padding: 3px 8px;
+    }
+    .describe-stage {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid var(--track-color);
+      border-radius: 5px;
+    }
+    .describe-stage-words {
+      margin: 0 0 6px;
+      font-size: 0.85em;
+      opacity: 0.7;
+      overflow-wrap: anywhere;
+    }
+    .describe-stage-title, .describe-place-name {
+      margin: 0 0 6px;
+      font-size: 0.9em;
+    }
+    .describe-place-name {
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    .describe-rows {
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .describe-staged {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      padding: 3px 0;
+      border-top: 1px solid var(--track-color);
+      font-size: 0.85em;
+    }
+    .describe-setting, .describe-change {
+      overflow-wrap: anywhere;
+    }
+    .describe-why {
+      display: block;
+      font-size: 0.9em;
+      opacity: 0.65;
+    }
+    .describe-cant {
+      opacity: 0.65;
+    }
+    .describe-cant .describe-change {
+      text-decoration: line-through;
+    }
+    .describe-unstage {
+      padding: 0 8px;
+      line-height: 1.6;
+    }
+    .describe-stage-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .describe-putback {
+      margin-top: 10px;
+    }
+    .bank-describe .describe-row {
+      margin-bottom: 4px;
+    }
+    @media (max-width: 600px) {
+      .describe-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .describe-buttons {
+        flex-direction: row;
+      }
+    }
+    .describe-voice-status:empty {
+      display: none;
+    }
+    .describe-voice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .describe-voice-status {
+      flex: 1 1 200px;
+      margin: 0;
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+    .describe-mic {
+      max-width: 100%;
+      padding: 4px;
+      border-radius: 5px;
+      border: 1px solid var(--track-color);
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.85em;
+    }
+    .describe-speak.recording {
+      animation: describe-pulse 1s ease-in-out infinite;
+    }
+    @keyframes describe-pulse {
+      50% { opacity: 0.55; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .describe-speak.recording { animation: none; outline: 2px solid var(--primary-color); }
+    }
+
+    /* the rhythm pattern: sixteen steps across, a checkbox for each of the seven voices down */
+    .rhythm-grid {
+      display: grid;
+      grid-template-columns: repeat(16, 15px);
+      gap: 5px;
+      margin: 10px 0;
+    }
+    .rhythm-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Phones. The page is one column here, so what took room beside something else on a wider
+       window (the margins, the panels' padding, the drawing) gives it back to the controls. */
+    @media screen and (max-width: 600px) {
+      body {
+        margin: 12px;
+      }
+      .status-header,
+      #header {
+        padding: 8px;
+      }
+      /* the settings button goes under a title too wide to sit beside (arcade's marquee) */
+      .status-header {
+        flex-wrap: wrap;
+      }
+      [data-theme="arcade"] .status-header .settings-toggle {
+        margin: 16px auto 0;
+      }
+      /* elsewhere the title and the settings button share the top line, and the bubble has a
+         line of its own under them, however long a bank's name makes it */
+      html:not([data-theme="arcade"]) .title-container {
+        display: contents;
+      }
+      html:not([data-theme="arcade"]) .status-header h1 {
+        flex: 1 1 50%;
+      }
+      html:not([data-theme="arcade"]) .status-header .settings-toggle {
+        order: 1;
+      }
+      html:not([data-theme="arcade"]) .status-header .theme-tagline {
+        order: 2;
+        flex-basis: 100%;
+      }
+      html:not([data-theme="arcade"]) #notification-bubble {
+        order: 3;
+      }
+      #header {
+        margin: 10px 0;
+      }
+      /* arcade sizes its own title to the window */
+      html:not([data-theme="arcade"]) .status-header h1 {
+        margin: 4px 0 8px;
+        font-size: 1.7em;
+      }
+      #notification-bubble {
+        padding: 5px 12px;
+        border-width: 2px !important;
+        border-radius: 14px;
+        font-size: 0.9em;
+      }
+      #notification-bubble #dot {
+        margin-right: 6px;
+        font-size: 1em !important;
+      }
+      #connection-text {
+        font-size: 1em;
+      }
+      .toolbar {
+        gap: 12px 20px;
+      }
+      #bank_number_selection {
+        max-width: 12em;
+      }
+      /* the drawing fits the width, its labels a list under it */
+      #map-svg .map-labels,
+      #map-svg #map-strings,
+      #map-svg .map-bent-word,
+      #map-svg .map-joy-word,
+      .map-hint {
+        display: none;
+      }
+      .map-list { display: block; }
+      #instruction_zone {
+        font-size: 0.9em;
+        line-height: 1.4;
+      }
+
+      /* the sections: smaller names, closer together, and less padding nested inside padding */
+      #parameters {
+        gap: 4px;
+      }
+      #parameters > details {
+        margin: 6px 0 !important;
+      }
+      #parameters > details > summary {
+        font-size: 1.3em !important;
+      }
+      .section-suffix {
+        display: none;
+      }
+      #parameters > details > div {
+        padding: 4px 0 !important;
+      }
+      #parameters details details.submenu > summary {
+        font-size: 1.1em !important;
+        padding: 8px 0;
+      }
+      #parameters details details.submenu > .submenu-body {
+        margin-left: 2px;
+        padding-left: 10px;
+      }
+      #parameters h3 {
+        margin: 18px 0 6px !important;
+      }
+
+      /* a row: the label, then the control taking the rest of the width */
+      #parameters div[style*="display: flex"] > label {
+        width: 112px !important;
+      }
+      #parameters input[type="range"],
+      #parameters select {
+        flex: 1 1 auto;
+        max-width: none;
+        margin: 0 6px !important;
+      }
+      /* a dropdown shrinks to the row, its long options cut short, rather than pushing the row
+         past the screen. Paint containment, not overflow: WebKit ignores overflow on a dropdown
+         it draws itself (one not greyed), and its long options still pushed the page sideways */
+      #parameters select {
+        min-width: 0;
+        contain: paint;
+      }
+      #parameters input[type="number"] {
+        width: 44px !important;
+      }
+      #parameters input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* sixteen steps share the width */
+      .rhythm-grid {
+        grid-template-columns: repeat(16, minmax(0, 1fr));
+        gap: 2px;
+      }
+      #parameters .rhythm-grid input[type="checkbox"] {
+        width: 100%;
+        max-width: 18px;
+        margin: 2px 0 !important;
+      }
+    }
+
+    /* a slider thumb a finger can find */
+    @media (pointer: coarse) {
+      input[type="range"] {
+        height: 8px;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 22px;
+        height: 22px;
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 22px;
+        height: 22px;
+      }
+      [data-theme="arcade"] input[type="range"]::-webkit-slider-thumb {
+        width: 16px;
+        height: 22px;
+      }
+      [data-theme="arcade"] input[type="range"]::-moz-range-thumb {
+        width: 14px;
+        height: 20px;
+      }
+      #parameters div[style*="display: flex"] {
+        min-height: 36px;
+      }
+    }
+
+    /* The bank sheet on a phone: the whole screen rather than a card over the page, with the
+       close button kept at the top and the write bar at the foot however far it scrolls. */
+    @media screen and (max-width: 600px) {
+      .bank-sheet {
+        padding: 0;
+        background-color: var(--background-color);
+      }
+      .bank-sheet-card {
+        min-height: 100%;
+        padding: 0 16px 16px;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .bank-sheet-head {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        margin: 0 -16px;
+        padding: 10px 16px;
+        background: var(--background-color);
+        border-bottom: 1px solid var(--track-color);
+      }
+      .bank-sheet-head h5 {
+        font-size: 1.3em;
+      }
+      .bank-sheet-actions {
+        bottom: 0;
+        margin: 18px -16px -16px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        border-radius: 0;
+      }
+      .bank-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bank-cell {
+        gap: 4px;
+      }
+      .bank-section.bank-staged {
+        padding: 0 10px 8px;
+      }
+    }
+    /* the small buttons in the sheet, big enough for a finger */
+    @media (pointer: coarse) {
+      .bank-cell .bank-num {
+        min-height: 32px;
+      }
+      .bank-btn.bank-x {
+        min-width: 36px;
+        min-height: 36px;
+      }
+    }
+    /* settings that get in each other's way: a ⚠ beside each while they clash, and the pop-up */
+    :root {
+      --conflict-bg: #fff4d6;
+      --conflict-border: #c98a00;
+      --conflict-text: #4a3300;
+    }
+    [data-theme="dark"] {
+      --conflict-bg: #3a2c08;
+      --conflict-border: #e0a526;
+      --conflict-text: #f5e3b8;
+    }
+    button.conflict-mark {
+      padding: 0 6px;
+      background: none;
+      color: var(--conflict-border);
+      font-size: 1.2em;
+      line-height: 1;
+    }
+    @media (hover: hover) {
+      button.conflict-mark:hover {
+        background: var(--conflict-bg);
+      }
+    }
+    #conflict-popup {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 1000;
+      box-sizing: border-box;
+      width: min(440px, calc(100vw - 32px));
+      padding: 14px 16px;
+      background: var(--conflict-bg);
+      color: var(--conflict-text);
+      border: 2px solid var(--conflict-border);
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    }
+    #conflict-popup p {
+      margin: 6px 0 12px;
+      line-height: 1.4;
+    }
+    #conflict-popup .conflict-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #conflict-popup button.conflict-keep {
+      background: none;
+      color: var(--conflict-text);
+      border: 1px solid var(--conflict-border);
+    }
+
+    /* the tour (tour.js): one part of the page lit, the rest dimmed, and a card saying what it is */
+    #tour {
+      position: fixed;
+      inset: 0;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      overflow: visible;
+    }
+    .tour-dim {
+      position: fixed;
+      background-color: rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+    .tour-light {
+      position: fixed;
+      border-radius: 8px;
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+      pointer-events: none;
+    }
+    /* the tour dims the page itself: a sheet open under it keeps its own backdrop clear */
+    html.tour-on .settings-drawer::backdrop,
+    html.tour-on .minishop-sheet::backdrop { background-color: transparent; }
+    .tour-card {
+      position: fixed;
+      width: min(380px, calc(100vw - 32px));
+      padding: 14px 18px 16px;
+      border-radius: 8px;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      box-sizing: border-box;
+    }
+    .tour-card h2 {
+      margin: 4px 0 8px;
+      font-size: 1.15em;
+    }
+    .tour-text {
+      margin: 0 0 14px;
+      font-size: 0.95em;
+      line-height: 1.45;
+    }
+    .tour-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tour-nav .tour-end { margin-right: auto; }
+    .tour-nav button:disabled { opacity: 0.4; cursor: default; }
+    .tour-nudge {
+      margin-top: 8px;
+      font-size: 0.9em;
+    }
+    .tour-nudge button {
+      padding: 2px 4px;
+      background: transparent;
+      color: var(--text-primary);
+      text-decoration: underline;
+      font-size: inherit;
+    }
+    .tour-nudge .tour-nudge-close { text-decoration: none; opacity: 0.7; }
+    #instruction_zone .tour-link {
+      padding: 0;
+      background: transparent;
+      color: var(--primary-color);
+      text-decoration: underline;
+      font-size: inherit;
+      font-family: inherit;
+    }
+
+/* the padlock beside a setting (the locks, firmware 76): faint until it holds */
+.lock-btn {
+  font-size: 0.7em;
+  line-height: 1.4;
+  padding: 1px 7px;
+  margin-left: 6px;
+  border: 1px solid var(--primary-color);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  opacity: 0.55;
+  cursor: pointer;
+}
+@media (hover: hover) { .lock-btn:hover { opacity: 1; } }
+.lock-btn.locked { background: var(--primary-color); color: var(--text-color); opacity: 1; }
+.lock-btn.fixed { cursor: default; }
+
+/* your own kit (kits.js), under drum kit: files in, a row a voice, the size against the room there is */
+.user-kit [hidden] { display: none !important; }
+.user-kit {
+  margin: 4px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--track-color);
+  border-radius: 8px;
+  max-width: 760px;
+  box-sizing: border-box;
+}
+.user-kit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.kit-info, .kit-licence-note, .kit-heard, .kit-status, #kit-meter-text, #kit-progress-text {
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+.kit-load, .kit-fields, .kit-actions, .kit-meter-line, .kit-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.kit-pick-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  cursor: pointer;
+}
+/* its input is invisible, so the label shows where the keyboard is */
+.kit-pick-btn:focus-within {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+.kit-pick-btn input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.kit-drop {
+  flex: 1 1 200px;
+  padding: 8px 10px;
+  border: 2px dashed var(--track-color);
+  border-radius: 6px;
+  font-size: 0.85em;
+  text-align: center;
+  opacity: 0.85;
+}
+.kit-drop.kit-drop-over, .kit-voice.kit-drop-over {
+  border-color: var(--primary-color);
+  background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+}
+.kit-fields label, .kit-licence {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.kit-fields input[type="text"] { width: 150px; }
+.kit-licence { margin-top: 8px; align-items: flex-start; }
+.kit-licence textarea {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.85em;
+}
+.kit-licence-note.kit-warn {
+  color: var(--conflict-border);
+  opacity: 1;
+  font-weight: bold;
+}
+.kit-voices {
+  display: grid;
+  /* the rows no wider than the block, however long a file's name in a voice's list */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+.kit-voice {
+  padding: 6px 8px;
+  border: 1px solid var(--track-color);
+  border-radius: 6px;
+}
+.kit-voice-head, .kit-voice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.kit-voice-controls { margin-top: 4px; font-size: 0.9em; }
+.kit-voice-name {
+  width: 80px;
+  font-weight: bold;
+}
+.kit-pick {
+  flex: 1 1 180px;
+  min-width: 0;
+  max-width: 320px;
+}
+.kit-tag {
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+.kit-voice-controls button {
+  padding: 3px 8px;
+  font-size: 0.9em;
+}
+.kit-voice-controls button:disabled { opacity: 0.4; cursor: default; }
+.kit-trim {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.kit-trim input { width: 90px; }
+.kit-trim-value { min-width: 92px; font-size: 0.9em; }
+.kit-row-error:empty { display: none; }
+.kit-row-error { font-size: 0.85em; color: var(--conflict-border); }
+.kit-unused {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.kit-unused-head, .kit-unused-more { flex: 1 1 100%; font-size: 0.85em; opacity: 0.85; }
+.kit-filter { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.kit-filter[hidden] { display: none; }
+.kit-filter input { flex: 1 1 160px; max-width: 300px; min-width: 0; }
+.kit-chip {
+  padding: 2px 8px;
+  border: 1px solid var(--track-color);
+  border-radius: 10px;
+  font-size: 0.8em;
+  cursor: grab;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#kit-meter { flex: 1 1 160px; max-width: 300px; height: 14px; }
+.kit-progress progress { flex: 1 1 160px; max-width: 300px; }
+/* the upload's milestones, for screen readers only: the bar's own text changes with every piece */
+.kit-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.kit-status:empty { display: none; }
+.kit-status { margin-top: 6px; }
+.kit-actions button:disabled { opacity: 0.5; cursor: default; }
+@media (max-width: 600px) {
+  .kit-voice-name { width: auto; flex: 1 1 100%; }
+  .kit-fields input[type="text"] { width: 120px; }
+}
+
+/* firmware update (update.js): the steps in order, a number each, the ones that don't apply left out */
+.firmware-sheet { width: min(600px, calc(100vw - 32px)); }
+.firmware-sheet [hidden] { display: none !important; }
+/* the page's details are a column of the settings, 450 px at most: here they are as wide as the sheet */
+.firmware-sheet details { max-width: none; overflow-x: visible; }
+.firmware-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -22px;
+  padding: 4px 22px calc(18px + env(safe-area-inset-bottom));
+}
+.fw-now {
+  margin: 8px 0 4px;
+  font-weight: bold;
+}
+.fw-newest, .fw-get {
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+.fw-get:empty { display: none; }
+.fw-text {
+  margin: 0;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+.fw-small { font-size: 0.85em; opacity: 0.8; }
+/* what went wrong getting or reading the firmware: as the status says it, dark text on its own pale ground */
+.fw-bad-text {
+  color: var(--conflict-text);
+  background: var(--conflict-bg);
+  border-left: 4px solid var(--conflict-border);
+  padding: 6px 10px;
+  border-radius: 6px;
+  opacity: 1;
+}
+.fw-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+/* a row whose buttons are all hidden (a step done) leaves no gap behind */
+.fw-buttons:not(:has(> :not([hidden]))) { display: none; }
+.firmware-sheet button:disabled { opacity: 0.5; cursor: default; }
+.firmware-sheet .fw-quiet, #firmware-note .fw-open {
+  padding: 2px 4px;
+  background: transparent;
+  color: var(--text-primary);
+  text-decoration: underline;
+  font-size: 0.9em;
+}
+@media (hover: hover) {
+  .firmware-sheet .fw-quiet:hover, #firmware-note .fw-open:hover {
+    background: transparent;
+    color: var(--primary-color);
+  }
+}
+#firmware-note .fw-open { padding: 0; font: inherit; color: var(--primary-color); }
+.fw-other, .fw-box {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--track-color);
+  border-radius: 8px;
+}
+.fw-other summary, .fw-help summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.fw-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.fw-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.fw-under { margin: -2px 0 2px 26px; }
+.fw-under.settings-hint { margin-bottom: 2px; }
+.fw-under input[type="file"] { max-width: 100%; }
+#fw-file-said:empty { display: none; }
+.fw-steps {
+  list-style: none;
+  counter-reset: fw-step;
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.fw-step {
+  counter-increment: fw-step;
+  position: relative;
+  padding: 10px 12px 12px 46px;
+  border: 1px solid var(--track-color);
+  border-radius: 8px;
+}
+.fw-step::before {
+  content: counter(fw-step);
+  position: absolute;
+  left: 12px;
+  top: 9px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: var(--text-color);
+  font-size: 0.85em;
+  font-weight: bold;
+}
+.fw-step.fw-done::before { content: "✓"; }
+.fw-step h3 {
+  margin: 2px 0 4px;
+  font-size: 1em;
+}
+.fw-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.fw-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 12px;
+}
+.fw-progress progress { flex: 1 1 100%; height: 16px; accent-color: var(--primary-color); }
+#fw-progress-text { font-size: 0.9em; }
+/* the milestones, for screen readers only: the bar moves with every block */
+.fw-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.fw-status:empty { display: none; }
+.fw-status {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-left: 4px solid var(--track-color);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  line-height: 1.45;
+}
+/* done: the bubble's green, as a minichord connected, on a green ground: not to be taken for what to do next */
+.fw-status.fw-good { border-left-color: #2e8b57; background: color-mix(in srgb, #2e8b57 14%, transparent); }
+[data-theme="dark"] .fw-status.fw-good { border-left-color: #3cb371; background: color-mix(in srgb, #3cb371 18%, transparent); }
+.fw-status.fw-bad {
+  border-left-color: var(--conflict-border);
+  background: var(--conflict-bg);
+  color: var(--conflict-text);
+}
+.fw-rule pre {
+  margin: 6px 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  font-size: 0.8em;
+  line-height: 1.5;
+  /* wrapped rather than cut off, a command's later lines indented under its first: copying still gives two lines */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-indent: 2ch each-line hanging;
+}
+#fw-rule-box { margin-top: 8px; }
+.fw-help {
+  margin-top: 16px;
+  padding: 0;
+  font-size: 0.9em;
+}
+.fw-help ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+.fw-help li + li { margin-top: 4px; }
+@media (max-width: 600px) {
+  .firmware-body {
+    margin: 0 -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .fw-step { padding-left: 42px; }
+  .fw-step .fw-buttons button:not(.fw-quiet), .fw-box .fw-buttons button:not(.fw-quiet) { flex: 1 1 100%; }
+}
+
+/* songs (songs.js): a chord chart read in, one chorus drawn four bars a row, the bar playing lit */
+.song-sheet { width: min(720px, calc(100vw - 32px)); }
+.song-sheet [hidden] { display: none !important; }
+.song-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -22px;
+  padding: 6px 22px calc(18px + env(safe-area-inset-bottom));
+}
+.song-body.song-drop-over { outline: 2px dashed var(--primary-color); outline-offset: -6px; }
+#song-paste {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid var(--track-color);
+  border-radius: 6px;
+  background: var(--background-color);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.85em;
+  resize: vertical;
+}
+.song-in-row, .song-choices, .song-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+.song-hint { flex: 1 1 220px; font-size: 0.85em; line-height: 1.4; opacity: 0.75; }
+/* the page's details are a column of the settings, 450 px at most: here they are as wide as the sheet */
+.song-sheet details { max-width: none; overflow-x: visible; }
+.song-typing { margin-top: 8px; font-size: 0.9em; }
+.song-typing summary { cursor: pointer; width: fit-content; }
+.song-typing p { margin: 6px 0 0; }
+.song-typing code {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  white-space: nowrap;
+}
+.song-pick { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+#song-list { width: 100%; }
+.song-card { margin-top: 14px; }
+.song-card h3 { margin: 0; font-size: 1.15em; }
+.song-about { margin: 2px 0 0; font-size: 0.85em; opacity: 0.75; }
+.song-choices label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.9em; }
+#song-find, #song-tempo, #song-choruses {
+  padding: 3px 6px;
+  border: 1px solid var(--track-color);
+  border-radius: 4px;
+  background: var(--background-color);
+  color: var(--text-primary);
+  font: inherit;
+}
+#song-tempo, #song-choruses { width: 4.5em; font-size: 0.95em; }
+/* the chart: four bars a row, each chord as wide as it is long */
+.song-chart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 12px 0 6px;
+  border-top: 1px solid var(--track-color);
+  border-left: 1px solid var(--track-color);
+}
+.song-bar {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-height: 2.4em;
+  padding: 15px 5px 5px;
+  border-right: 1px solid var(--track-color);
+  border-bottom: 1px solid var(--track-color);
+  box-sizing: border-box;
+}
+.song-bar.now { background: color-mix(in srgb, var(--primary-color) 24%, transparent); }
+.song-mark {
+  position: absolute;
+  top: 1px;
+  left: 5px;
+  font-size: 0.7em;
+  font-weight: bold;
+  opacity: 0.8;
+}
+.song-chord {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: bold;
+}
+.song-chord .q { font-weight: normal; font-size: 0.85em; }
+.song-chord.approx { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+.song-same, .song-nc { font-weight: normal; opacity: 0.6; }
+.song-notes { margin: 6px 0; font-size: 0.85em; line-height: 1.45; opacity: 0.85; }
+.song-notes:empty, .song-status:empty, .song-where:empty { display: none; }
+.song-where { font-size: 0.9em; opacity: 0.8; }
+.song-status { margin-top: 8px; font-size: 0.9em; line-height: 1.4; }
+.song-unsaved { margin: 8px 0 0; }
+.song-sheet button:disabled { opacity: 0.5; cursor: default; }
+@media (max-width: 600px) {
+  .song-body { margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+  .song-bar { padding: 13px 3px 4px; font-size: 0.85em; }
+}
+
+/* Touch screens (index.js, the title tips). A tooltip needs a hovering pointer, so on a touch screen
+   a tap on a name shows its description in a line under its row instead. */
+.title-tip {
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+  max-width: 40em;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--primary-color);
+  font-size: 0.85em;
+  font-weight: normal;
+  line-height: 1.4;
+  text-align: left;
+}
+@media (hover: none) {
+  /* the names a tap explains: dotted, as a word with more to say */
+  label[title]:not(:has(input, select, textarea, button)),
+  p.cs-label[title],
+  .option-hint[title],
+  .tool-label[title],
+  .song-chord[title],
+  .kit-voice-name[title] {
+    text-decoration: underline dotted;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 3px;
+  }
+  /* iOS sends a tap on as a click only to what looks clickable: these, and the tip itself, which a
+     tap puts away */
+  label[title]:not(:has(input, select, textarea, button)),
+  p.cs-label[title],
+  .option-hint[title],
+  .tool-label[title],
+  .song-chord[title],
+  .kit-voice-name[title],
+  .tuning-circle[title],
+  .title-tip {
+    cursor: pointer;
+  }
+}
+/* a double tap on a button is two presses, not a zoom; a pinch still zooms */
+html { touch-action: manipulation; }
+@media (pointer: coarse) {
+  .lock-btn {
+    min-height: 32px;
+    min-width: 44px;
+    flex-shrink: 0;   /* the min-width would otherwise let the row squeeze it under its word */
+  }
+}
+/* iOS (only it knows -webkit-touch-callout) zooms the page in on a field whose text is under 16px,
+   and leaves it there. Not arcade: its pixel font at 16px won't fit the value boxes. */
+@supports (-webkit-touch-callout: none) {
+  @media (pointer: coarse) {
+    :root:not([data-theme="arcade"]) :is(input:not([type="range"], [type="checkbox"], [type="radio"], [type="color"], [type="file"]), select, textarea) {
+      font-size: max(16px, 1em) !important;
+    }
+  }
+}

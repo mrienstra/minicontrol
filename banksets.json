@@ -1,0 +1,1316 @@
+{
+ "banksets": [
+  {
+   "id": "ambient",
+   "title": "Ambient",
+   "author": "Key & Cable",
+   "description": "Twelve slow instruments for a quiet room, one for each bank, each a way of letting the minichord ring: a glass harmonica, singing bowls, a night tanpura, a rain garden, Orwell's scale in 31 tones, tape loops, a breathing pad, a whale, a music box, a handpan, a starlight arpeggio and a deep field.",
+   "firmware": 74,
+   "file": "presets/ambient/ambient.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Glass Harmonica",
+     "hue": 185,
+     "blurb": "Glasses that sing. Rest fingers on the strings and lift them to set the glasses ringing; press a ringing one harder and its pitch rises, as a wet finger pressing does, and eases back as you let off. Hold a hand over the plate and each glass swells in slowly instead of sounding at once. The chord bu…"
+    },
+    {
+     "bank": 1,
+     "name": "Singing Bowls",
+     "hue": 40,
+     "blurb": "A room of singing bowls. The harp is a set of small bowls in a pentatonic, struck as your fingers lift, each ringing with a slow beat; press a ringing bowl and its note rises, up to a tone, as a rim pressed harder does. The chord buttons strike the big bowls, root and fifth, humming for seconds. Un…"
+    },
+    {
+     "bank": 2,
+     "name": "Night Tanpura",
+     "hue": 275,
+     "blurb": "A tanpura, its strings buzzing and blooming on the jawari bridge, and a bansuri flute on the harp in raga Bhoop, swelling as you press and slurring as you tap beside a held note. The mod knob is the thread under the strings: slide it in and they close to a plain pluck, out and they sing. A soft har…"
+    },
+    {
+     "bank": 3,
+     "name": "Rain Garden",
+     "hue": 205,
+     "blurb": "Tap hold and it rains: the chord's notes fall one at a time, a drop here and there across two bars, each into an echo, and the garden grows as a hand comes down over the plate. The harp is a set of rain bells answering from side to side. Double tap and the cycle shortens to twelve drops, so the rai…"
+    },
+    {
+     "bank": 4,
+     "name": "Orwell Nine",
+     "hue": 95,
+     "blurb": "A scale from another arithmetic: thirty-one notes to the octave, nine of them on the strings, stacked from a small third that twelve-tone music doesn't have. Rest fingers on the strings and lift them into a long echo. The chord buttons are a pad in the same tuning, its thirds almost pure. The mod k…"
+    },
+    {
+     "bank": 5,
+     "name": "Tape Loops",
+     "hue": 20,
+     "blurb": "A pad on worn tape, its pitch wandering and its level fluttering, with a felted electric piano in a long echo on the harp. A hand over the plate saturates the tape. Double tap to record eight bars of piano onto a loop of tape, as played, and double tap to play it round while you add another layer.…"
+    },
+    {
+     "bank": 6,
+     "name": "Breathing Pad",
+     "hue": 300,
+     "blurb": "A pad that breathes in and out every eight seconds, with a vowel in it. Lower a hand over the plate and the breathing quickens, gradually, as a body does. The harp is a soft lead that swells as you press and holds the loudest you've pressed until you let go. Tap the modifier and hold it and the pad…"
+    },
+    {
+     "bank": 7,
+     "name": "Whale Song",
+     "hue": 220,
+     "blurb": "A whale on the ribbon: slide a finger along the strip and a low voice glides slowly after it, swelling as you press, echoing away across the water. The chord buttons are the ocean, a low drone that slowly swells and settles, sliding from chord to chord. A hand over the plate sends the song further…"
+    },
+    {
+     "bank": 8,
+     "name": "Music Box",
+     "hue": 330,
+     "blurb": "A music box. The harp is its comb of tines, two octaves up, sounding as your fingers lift from the strings the way a pin lets a tine go; the chord buttons are its tiny accompaniment, and in rhythm mode it plays a waltz. Hold a hand over the plate and the box winds down, slowing toward a stop; lift…"
+    },
+    {
+     "bank": 9,
+     "name": "Handpan",
+     "hue": 120,
+     "blurb": "A handpan: the harp's strings are its tone fields in the Kurd scale, ringing long with a slow shimmer, as loud as they're struck; the chord buttons are the ding and the low note under it. Lay a hand flat to damp. A hand over the plate opens it into a long room. Tap hold for a soft 12/8 on hand drum…"
+    },
+    {
+     "bank": 10,
+     "name": "Starlight Arp",
+     "hue": 250,
+     "blurb": "Tap hold and sine bells climb and fall slowly through the held chord, each hanging in an echo. The harp is a soft pad you place rather than play: rest fingers on the strings to choose the notes and lift them to let each bloom in. A hand over the plate lets the bells hang longer. Double tap and the…"
+    },
+    {
+     "bank": 11,
+     "name": "Deep Field",
+     "hue": 265,
+     "blurb": "The deepest, slowest one. A low drone on the key hums under everything; the chord buttons are a sub pad that takes three seconds to arrive and five to leave, sliding from chord to chord, tuned pure; the harp is a bowed voice that swells as you press and echoes into the dark. A hand over the plate b…"
+    }
+   ]
+  },
+  {
+   "id": "bent",
+   "title": "Circuit Bent",
+   "author": "Key & Cable",
+   "description": "Twelve instruments with the bends wired in, one for each bank: what a circuit bender does to an Omnichord, a Speak & Spell or a music box, done to the minichord's own instruments. Each bank is an instrument from another set, borrowed as it is and bent.",
+   "firmware": 121,
+   "file": "presets/bent/bent.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Bent Omnichord",
+     "hue": 35,
+     "blurb": "The instrument the bends come from: an autoharp's strum plate over chord buttons, strummed guitar in rhythm mode on a CR-78, bent the way an Omnichord is. Nothing is bent until a hand bends it; every bend at its plainest."
+    },
+    {
+     "bank": 1,
+     "name": "Speak & Spell",
+     "hue": 275,
+     "blurb": "A choir through a talking toy's speech chip: the sample rate already crushed down, aliasing round every vowel, and the stutter slicing in time with a glitch-kit beat, the way a bent Speak & Spell loops its last syllable."
+    },
+    {
+     "bank": 2,
+     "name": "8-bit Melt",
+     "hue": 120,
+     "blurb": "A game console with the clock and the supply shared, as the hardware has them: the pitch drop goes two octaves down, slowly, and takes the music and the sample rate down with it, so the game melts like a cartridge pulled half out."
+    },
+    {
+     "bank": 3,
+     "name": "Dying Battery",
+     "hue": 330,
+     "blurb": "A music box on its last battery: already a little starved, its pitch sagging slowly a few semitones as the supply goes, the tune dragging with it."
+    },
+    {
+     "bank": 4,
+     "name": "Tape Eater",
+     "hue": 330,
+     "blurb": "A piano on a cassette deck that's chewing the tape: the pitch drop is the wow, two semitones over most of a second, and the stutter is the tape catching on the capstan, in time with the lo-fi beat."
+    },
+    {
+     "bank": 5,
+     "name": "Cliqhop Bent",
+     "hue": 15,
+     "blurb": "Clicks and cuts: the cliqhop kit and grooves, with the stutter catching the drums as well and running down into a buzz at the top of the knob, the crush on the sample rate alone."
+    },
+    {
+     "bank": 6,
+     "name": "Brownout Reese",
+     "hue": 280,
+     "blurb": "A detuned reese bass on a supply that can't take it: already a little starved, the bends interacting, so a hand over the plate browns the whole track out and the 174 beat stumbles with it."
+    },
+    {
+     "bank": 7,
+     "name": "Clock Crash",
+     "hue": 140,
+     "blurb": "A Berlin-school sequence whose clock is bent the other way: up to four times the tempo, rushing, the stutter in time with whatever tempo the clock has reached."
+    },
+    {
+     "bank": 8,
+     "name": "Bent Rhodes",
+     "hue": 30,
+     "blurb": "A suitcase Rhodes through a crushed converter: a little bitcrush on everything already, the tremolo still swinging, the bends interacting lightly."
+    },
+    {
+     "bank": 9,
+     "name": "Starved Organ",
+     "hue": 320,
+     "blurb": "A church organ with its motor dying: the pitch drop sags five semitones over a second, as a tonewheel generator slows when the power goes, and the bends interact, so the hymn's beat slows with it."
+    },
+    {
+     "bank": 10,
+     "name": "Cracked Glass",
+     "hue": 185,
+     "blurb": "A glass harmonica with a crack in it: a few bits gone and a little starved already, crackling, the pitch drop a fifth."
+    },
+    {
+     "bank": 11,
+     "name": "Meltdown",
+     "hue": 290,
+     "blurb": "Everything at once: a synthwave pad already starved and crushed, the bends interacting fully, the pitch drop two octaves over two seconds. Push any one and the others follow."
+    }
+   ]
+  },
+  {
+   "id": "bentboard",
+   "title": "Bent Board",
+   "author": "Key & Cable",
+   "description": "Twelve instruments for the bent board, the full-face plate whose touch areas bend the sound, that play just as well on any other plate. Each bank is an instrument from another set, borrowed as it is, with the bends wired in.",
+   "firmware": 121,
+   "file": "presets/bentboard/bentboard.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Talking Quartet",
+     "hue": 45,
+     "blurb": "A barbershop quartet ringing its chords pure, sung through a speech chip: the thumb moves the vowel the quartet sings, the palm makes the singers bigger, and the rail bends the chip."
+    },
+    {
+     "bank": 1,
+     "name": "Failing Cathedral",
+     "hue": 260,
+     "blurb": "A cathedral organ with its blower on its last legs: the pitch drop sags five semitones over a second as the wind fails, the thumb shuts the swell box, and the palm pulls out more stops, the full organ."
+    },
+    {
+     "bank": 2,
+     "name": "Tremolo Rhodes",
+     "hue": 25,
+     "blurb": "A stage Rhodes whose tremolo lives under the hands: the palm presses it on, the thumb sets its speed, from a slow pulse to a shimmer, and the rail bends the amp."
+    },
+    {
+     "bank": 3,
+     "name": "Motor Vibes",
+     "hue": 200,
+     "blurb": "A vibraphone whose motor is the palm: resting, the bars pulse; and the thumb is the motor's speed, from a slow throb to a fast flutter. A palm laid on the harp still damps the bars."
+    },
+    {
+     "bank": 4,
+     "name": "Sobbing Clarinet",
+     "hue": 50,
+     "blurb": "A klezmer clarinet that sobs: the leftmost rail dot drops the whole band a tone, as a krekhts catches in the throat, the palm puts the clarinet in a hall, the thumb widens the vibrato, and the breath is how firmly the harp is held."
+    },
+    {
+     "bank": 5,
+     "name": "Worn Adagio",
+     "hue": 0,
+     "blurb": "A string orchestra on a worn record: the thumb moves the bows toward the bridge, the palm brings in more players, and the rail is the record's warp, crackle and skip."
+    },
+    {
+     "bank": 6,
+     "name": "Bent Acid",
+     "hue": 100,
+     "blurb": "A 303-style acid line with the cutoff on the thumb and the resonance on the palm, and the rail bending the whole machine: the clock dragging the pattern, the stutter catching it."
+    },
+    {
+     "bank": 7,
+     "name": "Bent Amen",
+     "hue": 10,
+     "blurb": "An amen break the hands can tear: the palm is the break's fader, the rightmost rail dot catches it in a stutter, in time, drums and all, and the thumb drags its tempo down, a turntable slowed by hand."
+    },
+    {
+     "bank": 8,
+     "name": "Bent Bhairav",
+     "hue": 40,
+     "blurb": "Raga Bhairav at dawn over a tanpura: the palm brings the tanpura up, the thumb opens its jawari, the buzz of its bridge, and the rail bends the drone, a pitch drop of a semitone as a meend of the whole instrument."
+    },
+    {
+     "bank": 9,
+     "name": "Bent Dub",
+     "hue": 150,
+     "blurb": "A dub melodica with the mixing desk under the hands: the palm throws the melodica into the echo, the thumb shortens the echo's time, warping it like a tape echo's head being moved, and the rail is the desk overloading."
+    },
+    {
+     "bank": 10,
+     "name": "Deflating Pipes",
+     "hue": 120,
+     "blurb": "Highland pipes with the bag running out: the thumb lets the bag go, three semitones down and held where the thumb rests, and the palm takes the chanter into the glen, its echo off the hills."
+    },
+    {
+     "bank": 11,
+     "name": "Rusted Gamelan",
+     "hue": 30,
+     "blurb": "A gamelan left out in the rain: the thumb rusts it, crushing the bits as it slides, the palm opens the gongs' space, and a palm laid on the harp still damps the bars."
+    }
+   ]
+  },
+  {
+   "id": "classical",
+   "title": "Classical",
+   "author": "Key & Cable",
+   "description": "Twelve presets through the history of written music, one for each bank, stepping forward in time as the up button steps through the banks: medieval organum, a Renaissance consort, a choir in 31-tone temperament, a harpsichord and a cathedral organ in Werckmeister's tuning, a fortepiano in Vallotti's, a string quartet, a celesta waltz, a small orchestra, a concert harp, a Spanish guitar and a string orchestra's adagio.",
+   "firmware": 69,
+   "file": "presets/classical/classical.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Organum",
+     "hue": 30,
+     "blurb": "Medieval chant in parallel fifths and octaves: each chord button sets a choir singing the root, the fifth and the octave together, moving as one, in the pure fifths of Pythagorean tuning, over a low drone on the final. The harp is a cantor in the Dorian mode, singing the line the choir follows. A h…"
+    },
+    {
+     "bank": 1,
+     "name": "Renaissance Consort",
+     "hue": 60,
+     "blurb": "A lute over a consort of viols, in quarter-comma meantone, the tuning of the sixteenth century, whose major thirds ring pure (the keys around C are sweetest, the far ones sour, as they were). The viols move in strict four-part counterpoint. Double tap for the suspensions every cadence of the time l…"
+    },
+    {
+     "bank": 2,
+     "name": "Cantus Choir",
+     "hue": 275,
+     "blurb": "A sampled choir on the chord buttons, in 31-tone equal temperament with purity on, so every chord is sung in just intonation, its fifths pure as well as its thirds, the way a choir tunes by ear, and the root never drifts. The voices move like a choir's, and the first note of each harp gesture becom…"
+    },
+    {
+     "bank": 3,
+     "name": "Harpsichord",
+     "hue": 90,
+     "blurb": "A harpsichord with a cello on the bass line, the basso continuo of a Baroque ensemble, in Werckmeister III, the well-tempered tuning of Bach's time. Like the real one it plays every note at one loudness. Rhythm mode runs a prelude's broken chords, the cello holding underneath. A hand over the plate…"
+    },
+    {
+     "bank": 4,
+     "name": "Cathedral Organ",
+     "hue": 120,
+     "blurb": "A pipe organ in a stone church: flue pipes speaking at eight, four and sixteen feet with a breath of wind, in Werckmeister III, under a long reverb. The harp plays a solo flute stop on a second manual, sounding as long as it is held. A hand over the plate opens the swell box; double tap for the ple…"
+    },
+    {
+     "bank": 5,
+     "name": "Fortepiano Sonata",
+     "hue": 150,
+     "blurb": "A fortepiano of Mozart's time, in Vallotti's temperament: in rhythm mode the chord buttons play an Alberti bass, the left hand of a classical sonata, while the harp plays the melody with dynamics. A hand over the plate lifts the dampers; double tap for the moderator, a felt between hammers and stri…"
+    },
+    {
+     "bank": 6,
+     "name": "Chamber Strings",
+     "hue": 340,
+     "blurb": "A string quartet that keeps strict four-part voice leading, with no parallel fifths or octaves, in 31-tone equal temperament with purity on, so its chords ring pure, fifths and thirds both, as a quartet tunes them. The bass line is plucked under the bowed upper three, and the harp is pizzicato too,…"
+    },
+    {
+     "bank": 7,
+     "name": "Celesta Waltz",
+     "hue": 300,
+     "blurb": "A celesta over a pizzicato string orchestra in three: the sugar-plum bell tone on the harp, high and glassy, ringing over a waltz in rhythm mode. A hand over the plate brightens the strings; double tap for a glockenspiel, an octave higher."
+    },
+    {
+     "bank": 8,
+     "name": "Pocket Orchestra",
+     "hue": 90,
+     "blurb": "A small orchestra on the chord buttons: plucked basses, a string quartet in the middle and a choir on the top line, voiced like an arrangement and tuned pure, chord by chord, as an orchestra listens to itself. The mod knob hands the top line to another section: flute, piano, pizzicato, choir or str…"
+    },
+    {
+     "bank": 9,
+     "name": "Concert Harp",
+     "hue": 55,
+     "blurb": "A plucked string model harp, strings fanned out low left to high right as if sitting at it, over a soft string section. The strings are tuned to the scale of each chord, so a sweep is a harpist's glissando, and both tune a little toward just intonation, as an ensemble does by ear. Pluck harder or s…"
+    },
+    {
+     "bank": 10,
+     "name": "Spanish Guitar",
+     "hue": 20,
+     "blurb": "A concert guitar in nylon strings: pluck harder or strum faster to play louder, hold a string and tap the next for the left hand's slurs, lay the palm across to damp. The chord buttons are a second guitar, strummed, over a rumba on hand percussion in rhythm mode."
+    },
+    {
+     "bank": 11,
+     "name": "Adagio for Strings",
+     "hue": 260,
+     "blurb": "A string orchestra, slow and wide: chords swell in, tuned pure as the players tune by ear, and slide into the next when you roll your fingers from one chord to the next, a section's portamento. The harp is a solo violin over it, swelling as you press. A hand over the plate is the crescendo."
+    }
+   ]
+  },
+  {
+   "id": "drum-and-bass",
+   "title": "Drum and Bass",
+   "author": "Key & Cable",
+   "description": "Twelve presets through drum and bass, one for each bank, all at 168-174 bpm: liquid, amen jungle, Reese neuro, atmospheric, jump-up, halftime, vocal chops, a minimal roller, jazzstep, rave stabs, ragga jungle and a finger-drum jungle lab.",
+   "firmware": 80,
+   "file": "presets/drum-and-bass/drum-and-bass.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Liquid Roller",
+     "hue": 200,
+     "blurb": "Liquid drum and bass: a chorused Rhodes in ninth chords over a deep sine sub, a vibraphone on the harp echoing across the stereo field, and a rolling two-step underneath. A hand over the plate deepens the chorus; double tap for the plain chords."
+    },
+    {
+     "bank": 1,
+     "name": "Amen Jungle",
+     "hue": 0,
+     "blurb": "Jungle: the amen-style break at 170 on a dusty kit, a sine sub that slides when you roll from one button to the next, and an orchestra stab on the harp. Double tap and the harp becomes the kit, so you can chop the break yourself over the groove."
+    },
+    {
+     "bank": 2,
+     "name": "Reese Neuro",
+     "hue": 280,
+     "blurb": "Neurofunk: a Reese bass, two sawtooths a hair apart beating against each other with a third an octave below, driven hard through a resonant filter that a slow LFO keeps moving. Your hand over the plate opens it. A sharp, metallic stab on the harp, a two-step on a glitchy kit."
+    },
+    {
+     "bank": 3,
+     "name": "Atmospheric",
+     "hue": 230,
+     "blurb": "Atmospheric drum and bass: a choir pad breathing in slowly over a deep sub, a soft flute-like lead on the harp ribbon gliding through the chord's scale, echoes and a big reverb, over a think-style break. A hand over the plate swells the choir."
+    },
+    {
+     "bank": 4,
+     "name": "Jump Up",
+     "hue": 20,
+     "blurb": "Jump-up: a wobble bass, its filter swung by the LFO, with the mod knob taking it from a lurch to eighth notes at 174, over a two-step on a 909. The harp is a short, bright stab. A hand over the plate opens the wobble up."
+    },
+    {
+     "bank": 5,
+     "name": "Halftime",
+     "hue": 260,
+     "blurb": "Halftime: the drums at half the tempo's feel, a trap kit whose kick is an 808 on the root of the chord you hold, a dark pad sliding between chords as you roll them, and a bell lead on the harp echoing in triplets. A hand over the plate opens the pad."
+    },
+    {
+     "bank": 6,
+     "name": "Vocal Chops",
+     "hue": 300,
+     "blurb": "Chopped vocals: the harp is a choir cut short, each touch a syllable bouncing across the stereo field in the echo, louder as you hit harder, over strings and a sub on the chord buttons and a two-step. Hold the modifier and lower a hand to stretch the chops out."
+    },
+    {
+     "bank": 7,
+     "name": "Minimal Roller",
+     "hue": 160,
+     "blurb": "A minimal roller: a sub that holds on the root, a quiet Reese whisper above it, a two-step on the dusty kit with its rimshots, and a short pluck on the harp feeding a long, dark echo. The mod knob takes the echo from a single repeat to a dub trail; a hand over the plate throws the pluck into it."
+    },
+    {
+     "bank": 8,
+     "name": "Jazzstep",
+     "hue": 50,
+     "blurb": "Jazzstep: an upright bass walking fast on the chords' bass note, a Rhodes comping above, a vibraphone on the harp, over a think-style break at 172. Double tap for ninths; a hand over the plate holds the Rhodes' sustain."
+    },
+    {
+     "bank": 9,
+     "name": "Rave Stabs",
+     "hue": 110,
+     "blurb": "Early-nineties rave into jungle: piano stabs on the chord buttons, short and punchy, a hoover-ish detuned lead on the harp ribbon swooping between notes, over the amen at 168. A hand over the plate opens the piano up."
+    },
+    {
+     "bank": 10,
+     "name": "Ragga Jungle",
+     "hue": 90,
+     "blurb": "Ragga jungle: the amen at 168 with a dub sub underneath, a melodica on the harp that swells as you press, and dub throws: lower a hand to send the melodica into the echo, tap the modifier and hold it for the wash. A soundsystem in a box."
+    },
+    {
+     "bank": 11,
+     "name": "Finger Jungle",
+     "hue": 340,
+     "blurb": "Finger-drummed jungle: the harp's strings are the dusty kit's pads, kick lowest, as hard as you hit them, and the looper keeps what you play: double tap, wait through a bar of clicks, play two bars, and it loops, pulled onto the sixteenths at 172. The chord buttons are a sliding sub. Start rhythm m…"
+    }
+   ]
+  },
+  {
+   "id": "drum-pads",
+   "title": "Drum Pads",
+   "author": "Key & Cable",
+   "description": "Twelve kits to play with your fingers on the drum pads plate, one for each bank: the twelve pads are the kit's voices, kick at the bottom left, and the sixteen seams between them sounds of their own, 28 places, as loud as you hit them. Each bank is a different music's kit and groove, with the chord buttons playing a sound that suits it.",
+   "firmware": 101,
+   "file": "presets/drum-pads/drum-pads.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "808 Pocket",
+     "hue": 20,
+     "blurb": "Boom bap on the 808: a deep kick, a snappy snare, closed hats ticking, played with your fingers in the pocket at 90, over soulful Rhodes chords. The seams fill the gaps: the half open hat between the hat and the open one, a floor tom, a rim snap."
+    },
+    {
+     "bank": 1,
+     "name": "Trap Lab",
+     "hue": 280,
+     "blurb": "Trap at 140, half time: the trap kit's kick is an 808 bass tuned to the chord you hold, so the bass line is your left hand and your thumb. Strike it and press into it and the 808 slides up, up to a fourth, and back down as you let go; a felt piano for the dark chords."
+    },
+    {
+     "bank": 2,
+     "name": "Amen Chopper",
+     "hue": 0,
+     "blurb": "Jungle at 172: the amen-style break on the dusty kit, yours to chop with your fingers over a Reese bass that growls under the chord you hold. Snares on the right, the ride seam up the left for the break's cymbal."
+    },
+    {
+     "bank": 3,
+     "name": "Warehouse 909",
+     "hue": 200,
+     "blurb": "House at 124 on the 909: four on the floor, open hats on the off beat, claps, and the organ stab from a Sunday church turned warehouse. The half open hat seam is the classic offbeat."
+    },
+    {
+     "bank": 4,
+     "name": "Brush Trio",
+     "hue": 40,
+     "blurb": "A jazz trio's drummer: brushes on the snare, the ride seam swinging, a feathered kick, at 150 with the piano trio's jazz waltz chords. Sweep a finger across the snare for a brush stir."
+    },
+    {
+     "bank": 5,
+     "name": "Second Line",
+     "hue": 10,
+     "blurb": "A New Orleans second line at 100: the parade snare, the bass drum on the move, a cymbal on top, under a brass band's chords. Swing it harder on the modifier and the mod knob, as a brass band's drummer leans back."
+    },
+    {
+     "bank": 6,
+     "name": "Conga Descarga",
+     "hue": 120,
+     "blurb": "Cuban percussion at 100: congas high and low at the top, the bongo seam, the bell, claves across the fifth row, a timbale, over the son clave and a marimbula's bass. Slap the conga seam; strike a conga and press into it for the moan a conguero gets with the heel of the hand, and rest a finger on th…"
+    },
+    {
+     "bank": 7,
+     "name": "Afrobeat Bell",
+     "hue": 30,
+     "blurb": "Afrobeat at 110: the bell pattern, shakers, congas and a tight kit, over a wah-wah Rhodes, Lagos in the seventies. The low bell seam and the shaker seam keep the time."
+    },
+    {
+     "bank": 8,
+     "name": "Tabla Teental",
+     "hue": 330,
+     "blurb": "Tabla in teental, sixteen matras: the bayan and dayan's bols on the pads, the dayan tuned to the key's Sa, a tanpura droning under a raga's chords. Strike the bayan's ge and press into it with the heel of the hand, as a tabla player does: the bass rises and sighs back down, the ge-e-e that tabla is…"
+    },
+    {
+     "bank": 9,
+     "name": "Doumbek Maqsum",
+     "hue": 50,
+     "blurb": "The darbuka in maqsum at 100: dum on the kick, tek on the snare and the rim, ka on the claps, a riq shimmer on the open hat, under an oud's maqam chords. Roll the tek between two fingers."
+    },
+    {
+     "bank": 10,
+     "name": "Gamelan Slendro",
+     "hue": 75,
+     "blurb": "A gamelan on the drum pads: the 28 places are 28 bronze keys in slendro (melodic pads), five notes to the octave, none of them twelve's, from the big gong's range at the bottom left, rising along each row, to the small gangsa's at the top, every seam the key between its pads. Strike harder for loud…"
+    },
+    {
+     "bank": 11,
+     "name": "Cliqhop Garden",
+     "hue": 160,
+     "blurb": "Cliqhop at 110: blips, clicks, pings and crackle, the kit's pitched sounds on the chord's root and fifth, so the pads play in the key of the chord you hold, over a garden of rain. Swing the sixteenths until the clicks lurch."
+    }
+   ]
+  },
+  {
+   "id": "electric-piano",
+   "title": "Electric Piano",
+   "author": "Key & Cable",
+   "description": "Twelve electric pianos and their cousins, one for each bank, each set in the music it belongs to: a stage Rhodes, a suitcase with its tremolo, a Wurlitzer, an eighties FM tine, neo-soul keys with a bass, a jazz trio, a vibraphone quartet, a Rhodes through a wah, a Rhodes in the rain, fusion with a synth lead, Lo-fi Study from Gen 3, and a late-night duo of Rhodes and vibes.",
+   "firmware": 80,
+   "file": "presets/electric-piano/electric-piano.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Stage Rhodes",
+     "hue": 0,
+     "blurb": "A stage Rhodes on both sides, voice-led like a pianist's left hand, its tines barking when played hard. A hand over the plate holds the sustain pedal down; double tap for ninths and 6/9s. Rhythm mode is a soul ballad with a pickup and an ending."
+    },
+    {
+     "bank": 1,
+     "name": "Suitcase Tremolo",
+     "hue": 30,
+     "blurb": "A suitcase Rhodes with its tremolo running, the sound of seventies soft rock: chords pulsing in the stereo field, the harp pulsing with them. The mod knob is the tremolo's depth. Tap the modifier and hold it and the tremolo speeds up, gliding to its new rate and back as you let go."
+    },
+    {
+     "bank": 2,
+     "name": "Wurli",
+     "hue": 60,
+     "blurb": "A Wurlitzer electric piano: reedy, with a bark on every strike that growls when you hit it hard, its built-in tremolo shimmering. The harp is the same instrument, round when plucked softly and barking when plucked hard. Rhythm mode rolls a boogie over a shuffle."
+    },
+    {
+     "bank": 3,
+     "name": "Tine '84",
+     "hue": 90,
+     "blurb": "The eighties' FM electric piano: a glassy sine with a bright metallic tine on every strike, chorused wide, the harp chiming two octaves of bell above each note. Rhythm mode is a power ballad on an 808, with a pickup and an ending."
+    },
+    {
+     "bank": 4,
+     "name": "Neo-Soul Keys",
+     "hue": 120,
+     "blurb": "Neo-soul: a chorused Rhodes in ninth and eleventh-flavoured chords on every button, a fingered bass under it playing the line in rhythm mode, and a loose, laid-back beat behind. A hand over the plate deepens the chorus; double tap for the plain chords."
+    },
+    {
+     "bank": 5,
+     "name": "Rhodes Trio",
+     "hue": 150,
+     "blurb": "A jazz trio with a Rhodes in the piano chair: an upright bass walking on the chords' bass note (the sampled upright), the Rhodes comping above it, brushes on a swing ride, and the harp a Rhodes for the right hand's lines. A fill takes the trio into a bossa nova and back."
+    },
+    {
+     "bank": 6,
+     "name": "Vibes Quartet",
+     "hue": 180,
+     "blurb": "A vibraphone over piano, upright bass and brushes: the vibes ring and shimmer with their motor on until you damp them, flat-handed or by lifting the hand that holds the pedal down. Rhythm mode is a bossa nova; a fill swings it."
+    },
+    {
+     "bank": 7,
+     "name": "Wah Rhodes",
+     "hue": 210,
+     "blurb": "A Rhodes through a wah pedal over a funk groove: the chord buttons stab in sixteenths in rhythm mode, your hand over the plate works the wah, and the harp is a synth bass that hammers on and slides. Double tap to loop two bars, counted in and pulled onto the sixteenths."
+    },
+    {
+     "bank": 8,
+     "name": "Rain Rhodes",
+     "hue": 240,
+     "blurb": "A Rhodes in a big, wet space, for slow, open chords: every note echoes across the stereo field and fades into a long reverb, the chords tuned a little toward just intonation so they sit still. Hold a hand over the plate to throw the chords into the echo; double tap to loop four bars and play over y…"
+    },
+    {
+     "bank": 9,
+     "name": "Fusion Lead",
+     "hue": 270,
+     "blurb": "Jazz-rock fusion: a chorused Rhodes comping on the chord buttons, and on the harp a monosynth lead on the ribbon over two octaves, sawtooth through a resonant filter, gliding between the notes of the scale that fits each chord. Press harder to open it up. Rhythm mode is a funk beat with the bass un…"
+    },
+    {
+     "bank": 10,
+     "name": "Lo-fi Study",
+     "hue": 265,
+     "blurb": "A worn electric piano with ninth chords on the buttons, a soft felt pluck on the harp and a dusty, loose beat. Double tap to record a progression into the chord memory, double tap again and it plays itself, so both hands can noodle on the harp. A hand over the plate muffles everything, as if throug…"
+    },
+    {
+     "bank": 11,
+     "name": "Late Night Duo",
+     "hue": 330,
+     "blurb": "A duo for the last set of the night: a soft, dark Rhodes on the chord buttons and a vibraphone on the harp, brushes barely there in rhythm mode. A hand over the plate holds the Rhodes' sustain pedal; double tap and the harp turns to Rhodes too."
+    }
+   ]
+  },
+  {
+   "id": "folk",
+   "title": "Folk & Americana",
+   "author": "Key & Cable",
+   "description": "Twelve instruments from the front porch, one for each bank, each played the way its players play it: an autoharp (the Omnichord's own ancestor), a Travis-picked guitar, a bluegrass banjo, a mandolin, a mountain dulcimer, a pedal steel, a blues harp, a honky-tonk piano, a washboard band, a Cajun accordion, a Celtic harp and a campfire singalong.",
+   "firmware": 80,
+   "file": "presets/folk/folk.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Autoharp",
+     "hue": 35,
+     "blurb": "The autoharp, the instrument the Omnichord grew out of: every string plays the chord you hold, and they sound as your fingers leave them. Rest fingers on the strings and lift them for a roll, or sweep a finger across for a strum. A hand held over the plate is the felt damper: the strings' ring shor…"
+    },
+    {
+     "bank": 1,
+     "name": "Travis Guitar",
+     "hue": 25,
+     "blurb": "A steel-string guitar: the chord buttons strum it, with a sampled upright bass on the bass note, and the harp is the same guitar an octave down, with hammer-ons and pull-offs. In rhythm mode the thumb picks the alternating bass of Travis picking under the fingers' chords. Double tap for a capo on t…"
+    },
+    {
+     "bank": 2,
+     "name": "Bluegrass Banjo",
+     "hue": 50,
+     "blurb": "A five-string banjo on the harp, bright and popping, high up, with a flat-picked guitar and upright bass on the chord buttons. Strum fast for a roll, hold a string and tap the next for the slurs. A hand over the plate palms the head and chokes the ring. Double tap and the fiddle takes the break: th…"
+    },
+    {
+     "bank": 3,
+     "name": "Mandolin Waltz",
+     "hue": 70,
+     "blurb": "A mandolin on the harp, bright and quick, over a guitar and upright bass in three. Hold a hand over the plate and the mandolin tremolo-picks: every held note shimmers, as deep as the hand is near. Hold a string and tap the next for a slur. Double tap for the mandola, an octave down."
+    },
+    {
+     "bank": 4,
+     "name": "Mountain Dulcimer",
+     "hue": 90,
+     "blurb": "An Appalachian dulcimer: the harp is the melody string in the mixolydian mode of the DAD tuning, and the chord buttons are its drone strings, root and fifth, humming on. Pluck a string by lifting a finger from it, then press it with another finger and it slides up a fret, as the noter does; ease of…"
+    },
+    {
+     "bank": 5,
+     "name": "Pedal Steel",
+     "hue": 195,
+     "blurb": "A pedal steel guitar. The harp is the bar: slide a finger along it and the note glides between the chord's tones, louder as you press, the volume pedal under your finger. The chord buttons are the pedals: roll from one chord onto the next, still holding the first, and the chord slides there. A hand…"
+    },
+    {
+     "bank": 6,
+     "name": "Blues Harp",
+     "hue": 215,
+     "blurb": "A harmonica in the blues scale over a boogie guitar and bass with a shuffle on the drums. Press a note harder and it swells, as breath does; hold one and tap the next for the slur. Cup your hand over the plate and open it: the hovering hand opens and closes the tone, as hands do around the harp. Do…"
+    },
+    {
+     "bank": 7,
+     "name": "Honky-Tonk",
+     "hue": 10,
+     "blurb": "A tack piano that's seen some nights, a little out of tune with itself, with an upright bass walking under it, playing a boogie in rhythm mode and swinging a shuffle on the kit. The harp is the right hand, in the scale of each chord, and a hand over the plate is its sustain pedal. Press the ringing…"
+    },
+    {
+     "bank": 8,
+     "name": "Washboard Band",
+     "hue": 40,
+     "blurb": "A jug band. The harp's twelve strings are the kit's pads, played with the fingers: a suitcase kick at the bottom, the washboard's snare and knocks, the spoons, a cymbal lid. The chord buttons are a tub bass with a banjo-uke chop. Double tap to loop two bars of what you tap, counted in with a bar of…"
+    },
+    {
+     "bank": 9,
+     "name": "Cajun Accordion",
+     "hue": 330,
+     "blurb": "A Cajun button accordion on the chord buttons, its reeds beating a little against each other, with a fiddle on the harp that swells as you press and slurs from note to note. A hand over the plate works the bellows. Rhythm mode is a two-step with the ti-fer's triangle; double tap for the big box, an…"
+    },
+    {
+     "bank": 10,
+     "name": "Celtic Harp",
+     "hue": 150,
+     "blurb": "A wire-strung harp, ringing long and bright, over a quiet consort of bowed strings. Rest fingers on the strings and they sound as you lift them, as a harper's do; lay the palm across to damp. A hand over the plate opens the strings into a stone hall. In rhythm mode the consort plays a jig. Double t…"
+    },
+    {
+     "bank": 11,
+     "name": "Campfire Song",
+     "hue": 60,
+     "blurb": "A guitar strumming on the chord buttons and a few voices humming on the harp, swelling as you press. Double tap to record the song's chords into the chord memory while the guitar strums, double tap again and it plays them round on its own, so both hands are free to sing the tune on the strings. A h…"
+    }
+   ]
+  },
+  {
+   "id": "gen2",
+   "title": "Gen 2 presets",
+   "author": "Key & Cable",
+   "description": "Twelve presets, one for each bank, each built around something the minichord learnt after its first twelve presets were made.",
+   "firmware": 80,
+   "file": "presets/gen2/gen2.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Open Hand Pad",
+     "hue": 210,
+     "blurb": "A warm, chorused analog pad that blooms open, and a glassy harp that ping-pongs across the stereo field. Hold a hand over the harp plate and the pad's filter opens; hold the modifier as well and the pad's chords settle into just intonation, the beating between their notes slowing to stillness. Tap…"
+    },
+    {
+     "bank": 1,
+     "name": "Concert Harp",
+     "hue": 55,
+     "blurb": "A plucked string model harp, strings fanned out low left to high right as if sitting at it, over a soft string section. The strings are tuned to the scale of each chord, so a sweep is a harpist's glissando, and both tune a little toward just intonation, as an ensemble does by ear. Pluck harder or s…"
+    },
+    {
+     "bank": 2,
+     "name": "Jazz Piano",
+     "hue": 0,
+     "blurb": "Sampled piano on both sides. The chords voice-lead like a comping pianist, the harp plays the scale that fits each chord, with dynamics, and the double tap turns the buttons into ninths and 6/9s. A hand held over the plate is the sustain pedal. An upright bass plays each chord's bass note; in rhyth…"
+    },
+    {
+     "bank": 3,
+     "name": "Cantus Choir",
+     "hue": 275,
+     "blurb": "A sampled choir on the chord buttons, in 31-tone equal temperament with purity on, so every chord is sung in just intonation, its fifths pure as well as its thirds, the way a choir tunes by ear, and the root never drifts. The voices move like a choir's, and the first note of each harp gesture becom…"
+    },
+    {
+     "bank": 4,
+     "name": "Chamber Strings",
+     "hue": 340,
+     "blurb": "A string quartet that keeps strict four-part voice leading, with no parallel fifths or octaves, in 31-tone equal temperament with purity on, so its chords ring pure, fifths and thirds both, as a quartet tunes them. The bass line is plucked under the bowed upper three, and the harp is pizzicato too,…"
+    },
+    {
+     "bank": 5,
+     "name": "Folk Guitar & Bass",
+     "hue": 25,
+     "blurb": "The chord buttons play a plucked double bass (the sampled upright bass on the bass note alone), the chord's root; the harp is a nylon-string guitar an octave lower than usual. Strum fast for a loud strum, lay the palm across the plate to mute. Hold a string and tap the one beside it for a hammer-on…"
+    },
+    {
+     "bank": 6,
+     "name": "Wah Clav & Bass",
+     "hue": 300,
+     "blurb": "Funky clavinet chords with a hand-played wah: hold a hand over the plate and move it up and down to sweep the filter. The harp is a plucked synth bass on the minor pentatonic of each chord, the funk bass's scale, with hammer-ons and slides: hold a note and tap the next. The double tap works the loo…"
+    },
+    {
+     "bank": 7,
+     "name": "Dub Melodica",
+     "hue": 120,
+     "blurb": "Reggae: offbeat skank chords (in rhythm mode) and a melodica on the harp that swells as it is pressed harder, and runs legato from note to note as fingers land beside a held one. Hold a hand over the plate to throw the chords into the echo; hold the modifier as well and the echo runs away with itse…"
+    },
+    {
+     "bank": 8,
+     "name": "Ribbon Lead",
+     "hue": 180,
+     "blurb": "The harp is a ribbon over two octaves: slide a finger along it and a singing lead glides between the notes of the scale that fits each chord, so it stays in key, tuned a little toward the chord's just intervals. Press harder to swell. A soft pad underneath glides from chord to chord, but only when…"
+    },
+    {
+     "bank": 9,
+     "name": "Pocket Orchestra",
+     "hue": 90,
+     "blurb": "A small orchestra on the chord buttons: plucked basses, a string quartet in the middle and a choir on the top line, voiced like an arrangement and tuned pure, chord by chord, as an orchestra listens to itself. The mod knob hands the top line to another section: flute, piano, pizzicato, choir or str…"
+    },
+    {
+     "bank": 10,
+     "name": "Midnight Raga",
+     "hue": 240,
+     "blurb": "A tanpura plucking its four strings over the droned chords, the recorded tabla playing teental on top in rhythm mode, and a ribbon sitar for meend through raga Darbari Kanada, the midnight raga, in a tuning of pure fifths. Every chord button whose root is in the raga makes a drone under it: Sa, Ma,…"
+    },
+    {
+     "bank": 11,
+     "name": "Talking Strings",
+     "hue": 150,
+     "blurb": "A string machine that talks. With a hand over the plate the strings form vowels, opening from ah to oo as the hand comes down. Double tap for the vocoder: play speech or singing into the minichord over USB (minicontrol's \"talk\" loop works) and the chords say it. In rhythm mode the arpeggio finds th…"
+    }
+   ]
+  },
+  {
+   "id": "gen3",
+   "title": "Gen 3 presets",
+   "author": "Key & Cable",
+   "description": "Twelve more presets, one for each bank, each an instrument and a way of playing it, built on what the minichord learnt in firmware 46-69.",
+   "firmware": 80,
+   "file": "presets/gen3/gen3.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Barbershop Ring",
+     "hue": 30,
+     "blurb": "A barbershop quartet on the chord buttons, its lead singing the melody you pick out on the harp while the bass, baritone and tenor harmonize around it. Lower a hand over the plate and the quartet locks its tuning: the chord stops beating and rings, and a seventh chord's seventh drops into the barbe…"
+    },
+    {
+     "bank": 1,
+     "name": "Sunday Organ",
+     "hue": 320,
+     "blurb": "A tonewheel organ through a rotating speaker, with a gospel piano on the harp. Hold a hand over the plate as the swell pedal. Tap the modifier and hold it down and the speaker spins up to full tremolo for as long as you hold it, spinning back down as you let go. In hold mode, press the ringing chor…"
+    },
+    {
+     "bank": 2,
+     "name": "Lo-fi Study",
+     "hue": 265,
+     "blurb": "A worn electric piano with ninth chords on the buttons, a soft felt pluck on the harp and a dusty, loose beat. Double tap to record a progression into the chord memory, double tap again and it plays itself, so both hands can noodle on the harp. A hand over the plate muffles everything, as if throug…"
+    },
+    {
+     "bank": 3,
+     "name": "Play Along",
+     "hue": 190,
+     "blurb": "Play with whatever is on your phone or computer, coming in over USB (USB audio 1). Hold a chord and it stabs along on every kick drum of the song; start rhythm mode and the arpeggio finds the song's beat and locks to it. The pad's filter opens on the song's hi-hats. Lower a hand over the plate to s…"
+    },
+    {
+     "bank": 4,
+     "name": "Beat Lab",
+     "hue": 0,
+     "blurb": "Finger drums. The harp's twelve strings are the boom bap kit's pads, kick at the bottom, as loud as you hit them, and the chord buttons are a sub bass that slides when you roll from one to the next. Double tap to loop what you play: a bar of clicks, two bars recorded and pulled onto the sixteenths,…"
+    },
+    {
+     "bank": 5,
+     "name": "Island Steel",
+     "hue": 165,
+     "blurb": "A steel pan on the harp, bright and bell-like, ping-ponging between two pans across the stereo field, over a strummed cuatro and a soca band. Strum fast for a roll. A fill in rhythm mode drops the band into a reggae one drop for a verse, and the next fill brings the soca back."
+    },
+    {
+     "bank": 6,
+     "name": "Desert Blues",
+     "hue": 40,
+     "blurb": "A driven electric guitar in the minor pentatonic, played the Saharan way: hold a note and tap the next string for hammer-ons, lift for pull-offs, and lay the palm across to mute. The chord buttons are a droning bass and rhythm guitar on root and fifth. Double tap to loop a riff (a bar counted in),…"
+    },
+    {
+     "bank": 7,
+     "name": "Rast on Oud",
+     "hue": 10,
+     "blurb": "An oud in maqam Rast, in quarter tones: strum upward and the strings play Rast's way up, with its half-flat E and B; play a falling line and they take the B flat of its way down. Hammer on from a held note for an oud player's ornaments. Double tap to move into Suznak. The chord buttons hold a strin…"
+    },
+    {
+     "bank": 8,
+     "name": "Yaman at Dusk",
+     "hue": 55,
+     "blurb": "A santoor in raga Yaman, the evening raga, over a tanpura, a soft harmonium on the chord buttons, and the recorded tabla playing kehrwa. Sweep up the strings and they climb Yaman's way up, skipping Pa; sweep down and they fall its way down, through Pa. Everything is tuned in just intonation from Sa…"
+    },
+    {
+     "bank": 9,
+     "name": "Koto & Sho",
+     "hue": 340,
+     "blurb": "A koto in hirajoshi: rest fingers on the strings and they sound as you lift them; press a ringing string with another finger and it bends up, settling on the semitone and the whole tone, as a koto player presses beside the bridge. Under it a sho, the mouth organ of gagaku, plays shimmering clusters…"
+    },
+    {
+     "bank": 10,
+     "name": "Bronze Garden",
+     "hue": 75,
+     "blurb": "A gamelan: the harp is a bronze metallophone in slendro, its five notes nearly equal steps apart, ringing long with a slow shimmer, neighbouring strings answering from opposite sides. Lay a hand flat to damp it. The chord buttons strike gongs that hum and beat as they fade (C, D, F, G and A are sle…"
+    },
+    {
+     "bank": 11,
+     "name": "Highland Pipes",
+     "hue": 120,
+     "blurb": "A pipe chanter on the harp, in the pipes' mixolydian scale, over drones that never stop, and an accordion on the chord buttons, all in just intonation. The chanter can't play louder or softer, like the real one: shape the tune with grace notes instead, holding a note and tapping the one beside it.…"
+    }
+   ]
+  },
+  {
+   "id": "handson",
+   "title": "Hands-On",
+   "author": "Key & Cable",
+   "description": "Twelve instruments for the bent board, the full-face plate, whose touch areas play the instrument with no bends: the rail's five dots, the palm pad and the thumb ribbon each move an everyday setting of that instrument, a tremolo, a vibrato, an echo, a swell, the drawbars, the tempo. The Bent Board set shows what the board does to a sound; this one shows it as a plate for expression. Each bank is an instrument from another set, borrowed as it is, its knobs, hover and double tap its own.",
+   "firmware": 121,
+   "file": "presets/handson/handson.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Hands-On Rhodes",
+     "hue": 200,
+     "blurb": "A stage Rhodes with its pedals under the fingers: the rail's dots are tremolo, vibrato, chorus, echo and a big room for the melody, the palm keeps a held chord at full, and the thumb sets the tremolo's speed."
+    },
+    {
+     "bank": 1,
+     "name": "Hands-On Strings",
+     "hue": 280,
+     "blurb": "A string orchestra conducted by the fingers: the rail's dots are tremolando, vibrato, the bows toward the bridge, an echo off the back wall and the solo line into the hall, the palm brings in more players, and the thumb sets the solo's vibrato."
+    },
+    {
+     "bank": 2,
+     "name": "Hands-On Organ",
+     "hue": 320,
+     "blurb": "A tonewheel organ on the chords with a piano on the harp: the thumb steps the drawbars from gospel to full organ, the palm clicks the percussion on, and the rail's dots are the scanner vibrato, the chords hanging on, an echo on the organ, an echo on the piano and the piano spreading wide. The doubl…"
+    },
+    {
+     "bank": 3,
+     "name": "Hands-On Pad",
+     "hue": 300,
+     "blurb": "A synthwave pad whose filter lives under the hands: the rail's dots are resonance, the filter breathing deeper, vibrato, a pulse and an echo, the palm puts it in a big reverb, and the thumb brightens the lead."
+    },
+    {
+     "bank": 4,
+     "name": "Hands-On Guitar",
+     "hue": 30,
+     "blurb": "A nylon-string guitar plugged into a row of pedals: the rail's dots are a surf tremolo, a vibrato, the amp breaking up, a slapback echo on the picked line and a spring reverb on the strummed chords, the palm brings in a second guitar on the chords, and the thumb sets the tremolo's speed."
+    },
+    {
+     "bank": 5,
+     "name": "Hands-On Vibes",
+     "hue": 180,
+     "blurb": "A vibraphone on the harp over piano chords: the palm pulses the bars like a motor and the thumb sets its speed, and the rail's dots are a vibrato on the chords, an echo on the bars, the bars spreading wide, the chords pulsing too and a room for the chords."
+    },
+    {
+     "bank": 6,
+     "name": "Hands-On Groove",
+     "hue": 90,
+     "blurb": "A beat with its desk under the hands: the thumb pushes the tempo, the palm makes it swing (lift it and the beat goes straight), and the rail's dots are a room, the chords pulsing, an echo, the chords crunching and the filter squelching."
+    },
+    {
+     "bank": 7,
+     "name": "Hands-On Steel",
+     "hue": 165,
+     "blurb": "A steel pan with the player's roll under the palm: resting, the notes roll, and the thumb sets how fast; the rail's dots are a vibrato, an echo, the cuatro chords doubling, the pans spreading and the chords shimmering."
+    },
+    {
+     "bank": 8,
+     "name": "Hands-On Accordion",
+     "hue": 330,
+     "blurb": "A Cajun accordion with the bellows under the hands: the palm shakes the bellows, the thumb sets how fast, and the rail's dots are the musette's shimmer, a vibrato on the melody, a nasal reed, an echo and the dance hall."
+    },
+    {
+     "bank": 9,
+     "name": "Hands-On Choir",
+     "hue": 45,
+     "blurb": "A choir with the conductor's hands on the plate: the palm brings in more singers, the thumb sends them into the distance, and the rail's dots are a vibrato, each chord swelling in slowly, an echo, the chords hanging on and the cathedral."
+    },
+    {
+     "bank": 10,
+     "name": "Hands-On Raga",
+     "hue": 40,
+     "blurb": "Raga Bhairav at dawn with the tanpura under the hands: the palm opens its jawari, the thumb sets the gamak's speed, and the rail's dots are a gamak on the melody, the tanpura plucked faster, an echo, the tanpura's room and the chords shimmering."
+    },
+    {
+     "bank": 11,
+     "name": "Hands-On Brass",
+     "hue": 15,
+     "blurb": "Synth brass with the section's breath under the hands: the palm swells it, the thumb brightens the lead, and the rail's dots are a vibrato on the section, a growl, a tremolo, an echo and the hall."
+    }
+   ]
+  },
+  {
+   "id": "joystick",
+   "title": "Joystick",
+   "author": "Key & Cable",
+   "description": "Twelve instruments for the joystick harp, one from each of the twelve sets that play on any plate, each with the stick, A, B and the click set up to do something its players do: a pedal steel's pedals and bar, a quartet's chords and bass singer, wonky neo-soul keys, a marimba's roll, a nocturne's rubato and walking bass, an organ's stops and pedals, a sitar's meend, a dub desk, a 303's knobs, a sampler under finger drums, a circuit bender's probe and a whale's dive.",
+   "firmware": 132,
+   "file": "presets/joystick/joystick.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Steel Pedals",
+     "hue": 195,
+     "blurb": "A pedal steel over a country band. Flick the stick right and the chord takes the E9 neck's sixths and ninths, left its tenser chords; hold A and they slide in like the pedals. Push up and the bar shakes; hold the stick down as you pick and ease it up for the swell."
+    },
+    {
+     "bank": 1,
+     "name": "Barbershop Vowels",
+     "hue": 30,
+     "blurb": "A barbershop quartet: flick the stick right for the sixths and ninths of a tag, left for its spicier chords, and down or up to walk the bass singer under the chord. Hold A and the chord locks into pure tuning and rings. B swells, the click hangs the chord."
+    },
+    {
+     "bank": 2,
+     "name": "Wonky Keys",
+     "hue": 120,
+     "blurb": "Neo-soul keys over a loose boom bap. On the 7, maj7 and m7 buttons the stick adds the rest: flick right for 9ths and 13ths, left for #11s and altered tones. Push up and the chords warble like worn tape, down and they muffle. A leans the beat late, B drops it out."
+    },
+    {
+     "bank": 3,
+     "name": "Marimba Roll",
+     "hue": 160,
+     "blurb": "The marimba doble of Guatemala, its long keyboard under one hand: push the stick up and the notes you hold roll, the mallets alternating; lean left for the bass player's end, right for the treble's; push down for soft yarn mallets. A brings in the charleo's buzz on your notes."
+    },
+    {
+     "bank": 4,
+     "name": "Rubato Nocturne",
+     "hue": 60,
+     "blurb": "A nocturne with its rubato on the stick: lean left and the left hand's arpeggio holds back, lean right and it presses on, so the time breathes. Flick down or up and the left hand's bass walks a step under the melody. A and B move the melody an octave up or down."
+    },
+    {
+     "bank": 5,
+     "name": "Organ Stops",
+     "hue": 270,
+     "blurb": "A pipe organ: flick the stick right for the warm added notes of a hymn's last chord, left for its tense ones, and down or up to walk the pedals' bass line. A pulls out the four-foot, B the sixteen-foot: both for the full organ. The click holds the chord."
+    },
+    {
+     "bank": 6,
+     "name": "Bhairav Meend",
+     "hue": 25,
+     "blurb": "Raga Bhairav at dawn on a sitar, the stick its left hand: push right and the held note is pulled up, a meend, as far as a major third; push up for andolan, the slow swing Bhairav gives its flat second and sixth. Press the stick in and the strip becomes the tabla."
+    },
+    {
+     "bank": 7,
+     "name": "Dub Throw",
+     "hue": 0,
+     "blurb": "A dub engineer's desk on the stick, over a reggae skank and a melodica: push up to bring the echo in, down to let it feed on itself, and lean left to darken the echo, right to brighten it, as it rings. Press the stick in and the tape winds down."
+    },
+    {
+     "bank": 8,
+     "name": "Acid Stick",
+     "hue": 100,
+     "blurb": "A 303 with its knobs on the stick: push up and the filter opens, down and it shuts; lean left and the resonance screams, right and it distorts. A jumps the line an octave, B drops the drums out for the breakdown, and the click swings it."
+    },
+    {
+     "bank": 9,
+     "name": "Jungle Pads",
+     "hue": 340,
+     "blurb": "Finger-drummed jungle: the strip is the dusty kit's twelve pads and A, B and the click are a kick, a snare and a hat. The stick is the sampler: lean right to stutter the break, left to slow it toward half time, push down for a crunchier sampler, up to make the sub growl."
+    },
+    {
+     "bank": 10,
+     "name": "Omnichord Bender",
+     "hue": 35,
+     "blurb": "The Omnichord, circuit-bent, with its bends on the stick: push down and it sags in pitch, up and the voltage starves, left and the clock drags the beat, right and it bitcrushes. Press the stick in to stutter; hold A and the bends feed each other."
+    },
+    {
+     "bank": 11,
+     "name": "Whale Dive",
+     "hue": 220,
+     "blurb": "A whale over a slow ocean, its song on the stick: push left and the held note dives an octave, right and it rises an octave; push up for a slow, wide warble, down and the song echoes further out. A sings as the blue whale, B as its calf."
+    }
+   ]
+  },
+  {
+   "id": "mallets",
+   "title": "Mallets & Tines",
+   "author": "Key & Cable",
+   "description": "Twelve presets for the kalimba and the marimba, one for each bank, each the instrument in a music it belongs to, from thumb to mallet as the banks go up: a Shona mbira's two interlocking parts, Konono's distorted likembes, the marimbula under a Cuban tres, Earth, Wind & Fire's kalimba, a looped lo-fi riff and a lullaby; then a griot's balafon in seven equal steps, a Zimbabwean marimba band, the marimba doble of Guatemala, Reich's pulsing mallets, exotica's vibes and marimba, and tropical house.",
+   "firmware": 80,
+   "file": "presets/mallets/mallets.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Mbira Bira",
+     "hue": 30,
+     "blurb": "The Shona mbira, as it is played through the night at a bira: two parts that interlock. The chord buttons play the answering part, a kalimba on the offbeats of a 12/8 bell, and the harp is yours to lead on the beats, in the key's scale. Record the cycle of chords into the chord memory with the doub…"
+    },
+    {
+     "bank": 1,
+     "name": "Electric Likembe",
+     "hue": 0,
+     "blurb": "Konono Nº1 from Kinshasa: thumb pianos through homemade pickups and loudspeakers, distorted, over a relentless dance beat. The harp is the lead likembe, the chord buttons a bass likembe an octave down, arpeggiating in rhythm mode. A hand over the plate pushes the speaker open. Double tap to loop a…"
+    },
+    {
+     "bank": 2,
+     "name": "Marimbula Son",
+     "hue": 50,
+     "blurb": "Changüí from eastern Cuba, the root of son. The chord buttons are the marimbula, a thumb piano the size of a box that the player sits on: the kalimba an octave down, plucking the bass ahead of the beat as son's bass does. The harp is the tres guitar, bright and metallic; hold a note and tap the nex…"
+    },
+    {
+     "bank": 3,
+     "name": "Kalimba Soul",
+     "hue": 280,
+     "blurb": "The kalimba Maurice White brought into Earth, Wind & Fire: on the harp, through a dotted echo, over an electric piano comping on the chord buttons with a fingered bass under it, in a funk groove. A hand over the plate is the hand on the kalimba's sound hole, its own wah. Double tap for ninths."
+    },
+    {
+     "bank": 4,
+     "name": "Lo-fi Kalimba",
+     "hue": 210,
+     "blurb": "A lo-fi beat: a kalimba riff on the harp, a Wurlitzer struck softly on the chord buttons, round and warm, a dusty, swung beat under them. Double tap to loop two bars of the kalimba, counted in, and play over your own riff. A hand over the plate muffles the chords; with the modifier held, it saturat…"
+    },
+    {
+     "bank": 5,
+     "name": "Thumb Piano Lullaby",
+     "hue": 250,
+     "blurb": "A kalimba at bedtime. Rest fingers on the strings and lift them to pluck, the way a thumb leaves a tine; a softer kalimba rocks a slow 6/8 under them in rhythm mode. Lower a hand over the plate and the sound hole closes: the tines go dim and round. Double tap for a smaller kalimba, an octave up."
+    },
+    {
+     "bank": 6,
+     "name": "Balafon",
+     "hue": 40,
+     "blurb": "The balafon of the Mande griots: wooden keys over gourds whose holes are covered with spider-egg membranes, buzzing on every stroke. The octave is divided into seven nearly equal steps, as on many balafons: the harp plays them, starting on C, and a low balafon answers on the chord buttons. Double t…"
+    },
+    {
+     "bank": 7,
+     "name": "Marimba Band",
+     "hue": 90,
+     "blurb": "A Zimbabwean marimba band: the chord buttons are the bass marimba, thumping an ostinato that follows each chord, and the harp the soprano marimba's melody over it, with hand drums in a dance beat. The songs cycle through their chords as mbira pieces do: double tap to record the cycle into the chord…"
+    },
+    {
+     "bank": 8,
+     "name": "Marimba de Guatemala",
+     "hue": 160,
+     "blurb": "The marimba doble of Guatemala, several players at one long keyboard. Its long notes are rolled, the mallets alternating fast on one key: hold a hand over the plate and the harp rolls the notes you hold, lift it for single strokes. The chord buttons are the bass player's end, rocking in 6/8 in rhyt…"
+    },
+    {
+     "bank": 9,
+     "name": "Reich Pulse",
+     "hue": 190,
+     "blurb": "Steve Reich's mallets: the chord buttons pulse a twelve-note figure on the marimba in steady eighths, and the harp is a vibraphone. Double tap to loop a bar of your own: the loop is eight eighths and the figure twelve, so they slide against each other and line up again every three bars, a phasing b…"
+    },
+    {
+     "bank": 10,
+     "name": "Exotica",
+     "hue": 130,
+     "blurb": "Martin Denny and Arthur Lyman's Hawaiian lounge: a vibraphone on the harp, ringing with its motor, a marimba comping on the chord buttons, an upright bass on the bass note and a rumba clave on hand drums. A hand over the plate is the lagoon: the vibes sink into the reverb. A fill moves the band int…"
+    },
+    {
+     "bank": 11,
+     "name": "Tropical Marimba",
+     "hue": 320,
+     "blurb": "Tropical house: short marimba plucks on the offbeats over a four-on-the-floor beat and a sub, and a marimba lead on the harp with a dotted echo. A hand over the plate is a DJ's filter sweep, opening the plucks; with the modifier held it feeds the echo back. Double tap to drop everything but the dru…"
+    }
+   ]
+  },
+  {
+   "id": "piano",
+   "title": "Acoustic Piano",
+   "author": "Key & Cable",
+   "description": "Twelve pianos, one for each bank, each the piano in a music it belongs to, roughly in the order the music came: a concert grand, a classical sonata, a nocturne, Satie's slow waltz, ragtime turning into stride, boogie-woogie, Barry Harris's sixth-diminished blocks, a jazz waltz, a gospel ballad, Glass's arpeggios, a felt piano and a piano on tape.",
+   "firmware": 89,
+   "file": "presets/piano/piano.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Concert Grand",
+     "hue": 0,
+     "blurb": "A concert grand, both hands: the chord buttons the left, voice-led, the harp the right, louder as you strike harder. A hand over the plate is the sustain pedal; with the modifier held it is the soft pedal, the right hand going hushed. The mod knob opens the lid. Rhythm mode is a ballad's left hand."
+    },
+    {
+     "bank": 1,
+     "name": "Sonata Facile",
+     "hue": 30,
+     "blurb": "A classical sonata: rhythm mode plays an Alberti bass, low, high, middle, high, while the harp sings the melody. A hand over the plate takes the left hand from crisp and detached to smooth legato; the mod knob runs the tempo from andante to allegro. Double tap and the sonata becomes a minuet in thr…"
+    },
+    {
+     "bank": 2,
+     "name": "Nocturne",
+     "hue": 60,
+     "blurb": "A nocturne: the left hand rolls a wide arpeggio in six while the harp sings above it. Lean a hand in over the plate and the music holds back, rubato, and lets go again as you lift away. Double tap for ornaments: a finger landing beside a ringing note takes it over at once, for turns and trills."
+    },
+    {
+     "bank": 3,
+     "name": "Gymnopedie",
+     "hue": 90,
+     "blurb": "Satie's slow waltz: the bass on one, the chord on two and three, every major chord a major seventh. Rock between G and D and it is already the first Gymnopedie. A hand over the plate grows the room around the piano, from a parlour to a stone church. Double tap for plain triads."
+    },
+    {
+     "bank": 4,
+     "name": "Maple Leaf",
+     "hue": 120,
+     "blurb": "Ragtime to stride: the left hand's boom-chick, bass and chord, straight as Joplin wrote it. Bring a hand over the plate and it swings, a Harlem stride. The harp crushes grace notes into the melody, a finger beside a ringing note taking it over at once. Double tap for stride's sixths and diminished…"
+    },
+    {
+     "bank": 5,
+     "name": "Boogie Woogie",
+     "hue": 150,
+     "blurb": "A rent party's boogie-woogie, the piano alone: the left hand rolls the eight-to-the-bar bass, the harp rides on top with crushed grace notes. Hold a hand over the plate and the left hand drops an octave into the rumble. Double tap and the bass walks instead."
+    },
+    {
+     "bank": 6,
+     "name": "Barry Harris",
+     "hue": 270,
+     "blurb": "Barry Harris's sixth-diminished blocks. Hold a chord and walk the harp: every chord tone gives the sixth chord with that note on top, every note between gives its diminished brother, so a scale is a line of moving blocks. Strike the same string again and the block opens: drop 2, drop 3, drop 2 and…"
+    },
+    {
+     "bank": 7,
+     "name": "Jazz Waltz",
+     "hue": 240,
+     "blurb": "A piano trio in three: an upright bass under the chords, maj7, m7 and 7 on the button pairs, brushes in a jazz waltz. Raise a hand over the plate and the voicing opens, close to drop 2 to drop 3 to drop 2 and 4, the chords spreading as the solo builds. Double tap and the trio goes into four."
+    },
+    {
+     "bank": 8,
+     "name": "Sunday Gospel",
+     "hue": 300,
+     "blurb": "A gospel ballad in a slow twelve-eight. Start alone and bring a hand over the plate: the band comes in behind you, the closer the louder. With hold on, press the ringing chord again and it climbs an inversion, the church pianist's walk up. Double tap for the gospel colours: add9, sus, 6/9."
+    },
+    {
+     "bank": 9,
+     "name": "Glass Arpeggios",
+     "hue": 180,
+     "blurb": "Arpeggios turning over and over, as in Philip Glass: the chord climbs and falls in eighths. A hand over the plate takes beats away from the bar, four to three to two, and with the modifier held adds them, five, six, seven, the pattern wrapping to each new length. Move the hand and the music breathe…"
+    },
+    {
+     "bank": 10,
+     "name": "Felt Piano",
+     "hue": 210,
+     "blurb": "A felt piano, close-miked in a small room: a strip of felt between the hammers and the strings makes it soft and woody. A hand over the plate lifts the felt off the chords, with the modifier off the melody. Double tap to loop what you play and play over it; the mod knob is a quiet echo."
+    },
+    {
+     "bank": 11,
+     "name": "Tape Piano",
+     "hue": 330,
+     "blurb": "A piano recorded on a worn cassette, over a lazy beat: soft, a little saturated, wobbling. Bring a hand over the plate and the tape warbles; with the modifier held the piano goes muffled, as if from the next room. The mod knob ages the tape. Double tap for a harder boom bap."
+    }
+   ]
+  },
+  {
+   "id": "synth",
+   "title": "Synth",
+   "author": "Key & Cable",
+   "description": "Twelve electronic instruments, one for each bank, each a way of playing the minichord as a synthesizer: a synthwave pad, a chiptune, an acid line, a theremin, a trance gate, an 808 beatbox, synth brass, Italo disco, a radio DJ, a Blade Runner pad, a Berlin-school sequence and a power ballad.",
+   "firmware": 73,
+   "file": "presets/synth/synth.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Neon Pad",
+     "hue": 290,
+     "blurb": "A wide, chorused synthwave pad whose filter opens under the hovering hand, with a ping-ponging pluck on the harp in an echo on the beat. Rhythm mode runs an arpeggio over a held bass on an 808. Tap the modifier and hold it down and the chords turn to suspensions for as long as it is held, resolving…"
+    },
+    {
+     "bank": 1,
+     "name": "Chip Tune",
+     "hue": 120,
+     "blurb": "An 8-bit console: pulse waves, a square-wave lead that every note plays at one loudness, as a chip does, and in rhythm mode the arpeggio that a chip plays to fake a chord, in sixteenths. A hand over the plate speeds the game up. Double tap and the strings become the drum channel, twelve noise-and-c…"
+    },
+    {
+     "bank": 2,
+     "name": "Acid Line",
+     "hue": 100,
+     "blurb": "A 303 on the chord buttons: in rhythm mode the bass note runs on every eighth, squelching; a hand over the plate opens its filter, the modifier with it screams the resonance. Roll from one chord onto the next and the line slides there. The harp is a second acid voice in the minor pentatonic that sl…"
+    },
+    {
+     "bank": 3,
+     "name": "Theremin",
+     "hue": 260,
+     "blurb": "A theremin on the harp: slide a finger along the strip and a sine glides between the notes of the chord's scale; press harder to swell, ease off to fade, the volume antenna under your finger. A hand hovering over the plate shakes vibrato in. The chord buttons are an eerie string pad that slides fro…"
+    },
+    {
+     "bank": 4,
+     "name": "Trance Gate",
+     "hue": 180,
+     "blurb": "A supersaw pad chopped into sixteenths by a gate, with a pluck on the harp echoing on the dotted eighth. Lower a hand over the plate and the filter closes down for the breakdown. Tap the modifier and hold it down and the gate doubles to thirty-seconds for as long as you hold, slewing there and back…"
+    },
+    {
+     "bank": 5,
+     "name": "Boombox 808",
+     "hue": 15,
+     "blurb": "An 808 under your fingers: the harp's twelve strings are its pads, kick at the bottom, as hard as you hit them, and the chord buttons hit an orchestra stab with a sine sub under it. Double tap to loop two bars of pads, counted in, pulled onto the sixteenths; tap hold for an electro beat on the same…"
+    },
+    {
+     "bank": 6,
+     "name": "Synth Brass",
+     "hue": 45,
+     "blurb": "Eighties synth brass: a bite on every press and a scoop up to the pitch, with a lead on the harp that swells as you press and slides as you tap beside a held note. In rhythm mode the brass stabs a funk figure over the kit; with a song playing in over USB, a held chord stabs on every one of its kick…"
+    },
+    {
+     "bank": 7,
+     "name": "Italo Disco",
+     "hue": 320,
+     "blurb": "Italo disco: a bright poly stab arpeggiating in sixteenths over a 909 four-on-the-floor, with a bell pluck on the harp echoing on the dotted eighth. A hand over the plate throws the stabs into a huge hall. Double tap and the arpeggio jumps an octave for the chorus."
+    },
+    {
+     "bank": 8,
+     "name": "Radio DJ",
+     "hue": 200,
+     "blurb": "Play DJ with whatever is on your phone, coming in over USB (USB audio 1). Hold a chord and the harp strums it along with the song, down on the beat and up between; the pad's filter opens on the song's hats. Lower a hand over the plate to sink the song into a low pass, hold the modifier too for a hi…"
+    },
+    {
+     "bank": 9,
+     "name": "Blade Runner",
+     "hue": 230,
+     "blurb": "A big brass pad that swells open, with a vowel in it the hovering hand shades from ah to oo, drifting a little, sliding from chord to chord when fingers roll from one onto the next. The harp is a lead that swells as you press, the aftertouch of the old polysynths, and slides as you tap beside a hel…"
+    },
+    {
+     "bank": 10,
+     "name": "Berlin School",
+     "hue": 140,
+     "blurb": "A Tangerine Dream sequence: tap hold and the chord buttons run a two-bar line through the chord's notes, resonant and echoing, the hovering hand sweeping its filter. Play a lead over it on the harp, with a dotted-eighth echo and slides when you tap beside a held note. Double tap to loop eight bars…"
+    },
+    {
+     "bank": 11,
+     "name": "Power Ballad",
+     "hue": 350,
+     "blurb": "An eighties power ballad: a wide pad on the chord buttons, a sampled electric piano in a big hall on the harp, and a slow beat on an 808 with a gated room on the drums. A hand over the plate sends the pad into the arena. Tap the modifier and hold it down and the chords turn to suspensions for as lo…"
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "title": "World",
+   "author": "Key & Cable",
+   "description": "Twelve instruments from around the world, one for each bank, each in the tuning and the groove it is played in, travelling west to east as the banks go up: a forró accordion, a steel pan, Highland pipes, a klezmer clarinet, a kora, desert blues, an oud in maqam Rast, then three ragas through the day (Bhairav at dawn, Yaman at dusk, Darbari at midnight), a gamelan and a koto.",
+   "firmware": 80,
+   "file": "presets/world/world.backup.json",
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Forro Accordion",
+     "hue": 45,
+     "blurb": "Forró from the northeast of Brazil: an accordion on the harp, its reeds beating as a musette does, playing the mixolydian of each chord; the chord buttons are the accordion's bass side, oom-pah in rhythm mode over a baião on hand percussion. Hold a note and tap the next for the ornaments. Double ta…"
+    },
+    {
+     "bank": 1,
+     "name": "Island Steel",
+     "hue": 165,
+     "blurb": "A steel pan on the harp, bright and bell-like, ping-ponging between two pans across the stereo field, over a strummed cuatro and a soca band. Strum fast for a roll. A fill in rhythm mode drops the band into a reggae one drop for a verse, and the next fill brings the soca back."
+    },
+    {
+     "bank": 2,
+     "name": "Highland Pipes",
+     "hue": 120,
+     "blurb": "A pipe chanter on the harp, in the pipes' mixolydian scale, over drones that never stop, and an accordion on the chord buttons, all in just intonation. The chanter can't play louder or softer, like the real one: shape the tune with grace notes instead, holding a note and tapping the one beside it.…"
+    },
+    {
+     "bank": 3,
+     "name": "Klezmer Clarinet",
+     "hue": 345,
+     "blurb": "A klezmer clarinet in freygish, the mode with the flat second and the major third, crying and trilling on hammer-ons and swelling as you press, over a tsimbl strumming the chords and a freylekhs dance in rhythm mode. Double tap for Mi Sheberakh, the other klezmer mode, its fourth raised."
+    },
+    {
+     "bank": 4,
+     "name": "Kora",
+     "hue": 75,
+     "blurb": "A kora from Mali: bright, long-ringing strings that alternate from side to side as the kora's two rows of strings alternate between the hands, in Sauta, the tuning with the raised fourth. In rhythm mode the chord buttons pick the kumbengo, the bass ostinato a kora player keeps going under the runs,…"
+    },
+    {
+     "bank": 5,
+     "name": "Desert Blues",
+     "hue": 40,
+     "blurb": "A driven electric guitar in the minor pentatonic, played the Saharan way: hold a note and tap the next string for hammer-ons, lift for pull-offs, and lay the palm across to mute. The chord buttons are a droning bass and rhythm guitar on root and fifth. Double tap to loop a riff (a bar counted in),…"
+    },
+    {
+     "bank": 6,
+     "name": "Rast on Oud",
+     "hue": 10,
+     "blurb": "An oud in maqam Rast, in quarter tones: strum upward and the strings play Rast's way up, with its half-flat E and B; play a falling line and they take the B flat of its way down. Hammer on from a held note for an oud player's ornaments. Double tap to move into Suznak. The chord buttons hold a strin…"
+    },
+    {
+     "bank": 7,
+     "name": "Morning Bhairav",
+     "hue": 25,
+     "blurb": "Raga Bhairav, the raga of dawn, on a sitar: S r G m P d N, its flat second and sixth sung low as the raga has them, everything in just intonation from Sa, a tanpura underneath. Hold a note and tap beside it for the krintan, the sitar's hammer-ons and pull-offs. The chord buttons swell the sitar's s…"
+    },
+    {
+     "bank": 8,
+     "name": "Yaman at Dusk",
+     "hue": 55,
+     "blurb": "A santoor in raga Yaman, the evening raga, over a tanpura, a soft harmonium on the chord buttons, and the recorded tabla playing kehrwa. Sweep up the strings and they climb Yaman's way up, skipping Pa; sweep down and they fall its way down, through Pa. Everything is tuned in just intonation from Sa…"
+    },
+    {
+     "bank": 9,
+     "name": "Midnight Raga",
+     "hue": 240,
+     "blurb": "A tanpura plucking its four strings over the droned chords, the recorded tabla playing teental on top in rhythm mode, and a ribbon sitar for meend through raga Darbari Kanada, the midnight raga, in a tuning of pure fifths. Every chord button whose root is in the raga makes a drone under it: Sa, Ma,…"
+    },
+    {
+     "bank": 10,
+     "name": "Bronze Garden",
+     "hue": 75,
+     "blurb": "A gamelan: the harp is a bronze metallophone in slendro, its five notes nearly equal steps apart, ringing long with a slow shimmer, neighbouring strings answering from opposite sides. Lay a hand flat to damp it. The chord buttons strike gongs that hum and beat as they fade (C, D, F, G and A are sle…"
+    },
+    {
+     "bank": 11,
+     "name": "Koto & Sho",
+     "hue": 340,
+     "blurb": "A koto in hirajoshi: rest fingers on the strings and they sound as you lift them; press a ringing string with another finger and it bends up, settling on the semitone and the whole tone, as a koto player presses beside the bridge. Under it a sho, the mouth organ of gagaku, plays shimmering clusters…"
+    }
+   ]
+  }
+ ]
+}

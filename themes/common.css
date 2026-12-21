@@ -1,0 +1,190 @@
+/* The themes beyond light, dark and arcade are drawn here, from variables each theme's own sheet
+ * sets: its fonts, colours, borders and corners. A theme's sheet then adds only what makes it
+ * itself. These rules apply while the page has data-themed (index.js and the script at the top of
+ * index.html set it for those themes).
+ *
+ * Variables a theme sets (all optional except the colours it wants to change):
+ *   --t-font, --t-display-font, --t-size          body font, headings font, base size
+ *   --t-page, --t-ink, --t-dim, --t-link          page background, text, quiet text, links
+ *   --t-panel, --t-panel-border, --t-radius, --t-shadow    the header and the sections
+ *   --t-title, --t-heading, --t-subheading, --t-rule       title, section names, group names, rules
+ *   --t-button, --t-button-ink, --t-button-border, --t-button-off, --t-button-off-ink
+ *   --t-control, --t-control-ink, --t-control-border       dropdowns and number boxes
+ *   --t-thumb, --t-thumb-radius, --track-color             sliders
+ *   --t-ok, --t-ok-ink, --t-bad, --t-bad-ink               the connection bubble
+ *   --t-focus                                              the keyboard focus ring
+ */
+[data-themed] {
+  --t-font: inherit;
+  --t-display-font: var(--t-font);
+  --t-size: 16px;
+  --t-radius: 6px;
+  --t-shadow: none;
+  --t-thumb-radius: 50%;
+  --t-focus: 3px solid var(--primary-color);
+  background: var(--t-page);
+  --background-color: var(--t-page);
+  --header-bg: transparent;
+  --text-primary: var(--t-ink);
+}
+
+/* the bank sheet, drawn on the page's colour; a theme whose ink is for its panels rather than its
+   page (choir and omnichord: dark ink on parchment, over dark wood) gives it the parchment */
+[data-themed] .bank-sheet-card,
+[data-themed] .minishop-sheet { --background-color: var(--t-sheet, var(--t-page)); }
+
+[data-themed] body {
+  font-family: var(--t-font);
+  font-size: var(--t-size);
+  color: var(--t-ink);
+  background: transparent;
+}
+[data-themed] a,
+[data-themed] a:visited { color: var(--t-link); }
+[data-themed] :focus-visible { outline: var(--t-focus); outline-offset: 2px; }
+
+/* title and the panels */
+[data-themed] .status-header,
+[data-themed] #header,
+[data-themed] .settings-panel,
+[data-themed] #parameters details {
+  background: var(--t-panel);
+  border: var(--t-panel-border);
+  border-radius: var(--t-radius) !important;
+  box-shadow: var(--t-shadow);
+  color: var(--t-ink);
+}
+[data-themed] .status-header { margin-bottom: 10px; }
+/* the drawer is the page under its panel, which fills it */
+[data-themed] .settings-drawer { background: var(--t-page); }
+[data-themed] .settings-panel { border-radius: 0 !important; border-width: 0 0 0 1px; }
+[data-themed] h1 {
+  font-family: var(--t-display-font);
+  color: var(--t-title);
+}
+[data-themed] .theme-tagline {
+  margin-top: 6px;
+  color: var(--t-dim);
+}
+[data-themed] .tool-label,
+[data-themed] details summary {
+  font-family: var(--t-display-font);
+  color: var(--t-heading);
+}
+@media (hover: hover) { [data-themed] details summary:hover { color: var(--t-link); } }
+[data-themed] #parameters h3 {
+  font-family: var(--t-display-font);
+  color: var(--t-subheading);
+  border-bottom: var(--t-rule, none);
+  padding-bottom: 4px;
+}
+[data-themed] #parameters label { color: var(--t-ink); }
+[data-themed] #instruction_zone,
+[data-themed] details > ul,
+[data-themed] .option-hint,
+[data-themed] .degree { color: var(--t-dim); }
+
+/* buttons: index.js paints active ones in the bank colour, which a theme's own colours override */
+[data-themed] button,
+[data-themed] #bank_number_selection,
+[data-themed] #theme-select {
+  font-family: inherit;
+  background: var(--t-button) !important;
+  color: var(--t-button-ink) !important;
+  border: var(--t-button-border, none);
+  border-radius: var(--t-radius);
+}
+@media (hover: hover) {
+  [data-themed] button:hover,
+  [data-themed] #bank_number_selection:hover,
+  [data-themed] #theme-select:hover { filter: brightness(1.12); }
+}
+[data-themed] button.inactive,
+[data-themed] #bank_number_selection.inactive {
+  background: var(--t-button-off) !important;
+  color: var(--t-button-off-ink) !important;
+}
+/* the drawing's layer not shown, as a button that is off; its list and the sheet's choices as
+   plain rows, not buttons */
+[data-themed] .map-layers button[aria-pressed="false"],
+[data-themed] #show-every-setting[aria-pressed="false"] {
+  background: var(--t-button-off) !important;
+  color: var(--t-button-off-ink) !important;
+}
+[data-themed] .map-row,
+[data-themed] .cs-option,
+[data-themed] .finder-result,
+[data-themed] .bs-slot-pick,
+[data-themed] .bs-x,
+[data-themed] .bs-quiet {
+  background: transparent !important;
+  color: inherit !important;
+  border: none;
+  border-radius: 4px;
+}
+[data-themed] .map-row { border-top: 1px solid var(--track-color); border-radius: 0; }
+/* a waveform's pictures and a pedal's choices: the chosen one as a button that is on, the rest plain */
+[data-themed] .pedal-choice button,
+[data-themed] .pedal-link,
+[data-themed] .wave {
+  background: transparent !important;
+  color: inherit !important;
+  border: none;
+  border-radius: 4px;
+}
+[data-themed] .pedal-choice button[aria-checked="true"],
+[data-themed] .wave[aria-checked="true"] {
+  background: var(--t-button) !important;
+  color: var(--t-button-ink) !important;
+}
+
+/* dropdowns and number boxes */
+[data-themed] #parameters select,
+[data-themed] #parameters select.inactive,
+[data-themed] #minishop-bank,
+[data-themed] input[type="number"],
+[data-themed] input[type="number"].active,
+[data-themed] input[type="number"].inactive {
+  font-family: inherit;
+  background-color: var(--t-control) !important;
+  color: var(--t-control-ink);
+  border: var(--t-control-border) !important;
+  border-radius: calc(var(--t-radius) / 2);
+}
+[data-themed] input[type="number"] { width: 64px !important; }
+
+/* sliders: index.js paints the track from --primary-color and --track-color */
+[data-themed] input[type="range"]::-webkit-slider-thumb {
+  background: var(--t-thumb, var(--primary-color));
+  border-radius: var(--t-thumb-radius);
+}
+[data-themed] input[type="range"]::-moz-range-thumb {
+  background: var(--t-thumb, var(--primary-color));
+  border-radius: var(--t-thumb-radius);
+}
+[data-themed] input[type="checkbox"] { accent-color: var(--t-thumb, var(--primary-color)); }
+
+/* the connection bubble */
+[data-themed] #notification-bubble,
+[data-themed] #notification-bubble.connected,
+[data-themed] #notification-bubble.disconnected {
+  border-radius: var(--t-radius);
+  border-width: 2px;
+}
+[data-themed] #notification-bubble.connected { background: var(--t-ok); color: var(--t-ok-ink); border-color: var(--t-ok-ink); }
+[data-themed] #notification-bubble.disconnected { background: var(--t-bad); color: var(--t-bad-ink); border-color: var(--t-bad-ink); }
+[data-themed] #notification-bubble #dot { color: inherit !important; }
+
+/* text sitting straight on the page, outside the panels, which on some themes is dark */
+[data-themed] #instruction_zone { color: var(--t-page-ink, var(--t-dim)); }
+[data-themed] #instruction_zone a { color: var(--t-page-link, var(--t-link)); }
+
+/* The open list of a dropdown. A theme whose buttons are see-through (chiptune, notebook) left the
+   browser to draw the list on its default white, with the theme's ink still on the options: light
+   green on white in chiptune. The options take the theme's control colours, which are always solid
+   or, where they are see-through, paired with ink that reads on white. */
+[data-themed] select option,
+[data-themed] select optgroup {
+  background-color: var(--t-control);
+  color: var(--t-control-ink);
+}
