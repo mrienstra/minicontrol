@@ -691,7 +691,8 @@
       margin-top: 8px;
     }
     .pedal-choice button,
-    .pedal-link {
+    .pedal-link,
+    .cs-link {
       padding: 4px 8px;
       font-size: 0.8em;
       background: transparent;
@@ -703,11 +704,14 @@
       color: var(--text-color);
       box-shadow: none;
     }
-    .pedal-link {
+    .pedal-link,
+    .cs-link {
       margin-top: 8px;
       box-shadow: none;
       text-decoration: underline;
     }
+    /* a way out of the sheet to somewhere else on the page: a link, at the start of its line */
+    .cs-link { align-self: flex-start; padding-left: 0; padding-right: 0; text-align: left; }
     /* a waveform as a row of its pictures (waveforms.js), in place of its dropdown */
     #parameters select.wave-select { display: none; }
     .wave-strip {
@@ -1477,6 +1481,21 @@
     select.active {
       opacity: 1;
       pointer-events: auto;
+    }
+    /* a dropdown's arrow, drawn here in the text's colour with room of its own: once a dropdown has
+       a padding or a border of the page's, Chrome draws its own arrow hard against the right edge,
+       and padding doesn't move it. Not the bank and theme dropdowns, which every theme dresses as
+       buttons; not the song list, a list box. The !importants are for the inline padding and the
+       theme's backgrounds. */
+    select:not(#bank_number_selection, #theme-select, [multiple], [size]) {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 22px !important;
+      background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+        linear-gradient(135deg, currentColor 50%, transparent 50%) !important;
+      background-position: right 12px center, right 8px center !important;
+      background-size: 4px 4px !important;
+      background-repeat: no-repeat !important;
     }
     /* the value boxes beside the sliders: their colours live here rather than inline, so
        the dark theme can set its own (an inline light background left dark mode's
@@ -2398,7 +2417,10 @@
       }
       #connection-text {
         font-size: 1em;
+        flex: 1 1 9em;
       }
+      #notification-bubble { flex-wrap: wrap; }   /* a long count goes under a long name */
+      #notification-bubble #dot { align-self: flex-start; }
       .toolbar {
         gap: 12px 20px;
       }
@@ -2571,6 +2593,67 @@
       --conflict-bg: #3a2c08;
       --conflict-border: #e0a526;
       --conflict-text: #f5e3b8;
+    }
+    /* what has changed since the bank was loaded or saved (unsaved.js): the count in the bubble, and on
+       each changed setting what the bank holds, with a revert */
+    #unsaved-count {
+      margin-left: 10px;
+      padding: 3px 10px;
+      border: 1px solid currentColor;
+      border-radius: 12px;
+      background: none;
+      color: inherit;
+      font: inherit;
+      white-space: nowrap;
+    }
+    #unsaved-count[hidden] { display: none; }
+    #unsaved-note {
+      box-sizing: border-box;
+      width: min(440px, calc(100vw - 32px));
+      padding: 14px 16px;
+      border: 2px solid var(--primary-color);
+      border-radius: 10px;
+      background: var(--background-color);
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    #unsaved-note p { margin: 0 0 8px; }
+    #unsaved-note p:last-child { margin: 0; }
+    .unsaved-places { display: flex; flex-wrap: wrap; gap: 6px; }
+    .unsaved-places button { padding: 4px 10px; border-radius: 12px; }
+    .saved-mark {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px 8px;
+      width: 0;             /* no wider than what it is under, however long the value */
+      min-width: 100%;
+      box-sizing: border-box;
+      margin: 0 0 8px;
+      padding-left: 8px;
+      border-left: 3px solid var(--conflict-border);
+      font-size: 0.85em;
+    }
+    .tool-buttons .saved-mark { width: auto; min-width: 0; margin: 0; flex-wrap: nowrap; }
+    .saved-mark button {
+      padding: 2px 8px;
+      border: 1px solid currentColor;
+      border-radius: 10px;
+      background: none;
+      color: inherit;
+      font-size: 1em;
+      white-space: nowrap;
+    }
+    .saved-count {
+      margin-left: 6px;
+      padding: 0 8px;
+      border: 1px solid var(--conflict-border);
+      border-radius: 10px;
+      line-height: 1.25;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      font-weight: normal;
+      vertical-align: middle;
     }
     button.conflict-mark {
       padding: 0 6px;

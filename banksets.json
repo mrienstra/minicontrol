@@ -1311,6 +1311,89 @@
      "blurb": "A koto in hirajoshi: rest fingers on the strings and they sound as you lift them; press a ringing string with another finger and it bends up, settling on the semitone and the whole tone, as a koto player presses beside the bridge. Under it a sho, the mouth organ of gagaku, plays shimmering clusters…"
     }
    ]
+  },
+  {
+   "id": "shared-midi-only",
+   "title": "MIDI Only",
+   "author": "mrienstra, from Key & Cable's presets",
+   "description": "For playing other instruments over MIDI. Knobs also send CC 20-22, and a hand over the plate CC 25. With the modifier held, in most banks: chord knob tempo, harp knob touch velocity, mod knob how long harp notes ring. Your channels stay as set. Ten banks are Key & Cable's presets with changed controls and MIDI settings and a plainer harp sound; two are new. Banks 10 and 11 send drums and clock. Bank 12 is MPE, on channels of its own. Needs firmware 89 or later. GPLv3.",
+   "firmware": 89,
+   "file": "banksets/midi-only.json",
+   "shared": true,
+   "presets": [
+    {
+     "bank": 0,
+     "name": "Concert Grand",
+     "hue": 0,
+     "blurb": "Start here. Chords move smoothly from one to the next, and the harp plays a scale that suits each chord, following how firmly you touch. Double tap: the harp plays the chord's own notes instead. From Acoustic Piano."
+    },
+    {
+     "bank": 1,
+     "name": "Neo-Soul Keys",
+     "hue": 30,
+     "blurb": "Ninth chords on the major and minor buttons, with a pentatonic harp over them. Double tap: plain chords. Good for an electric piano. From Electric Piano."
+    },
+    {
+     "bank": 2,
+     "name": "Barbershop Ring",
+     "hue": 60,
+     "blurb": "The harp sings one voice of the chord: the first note of each harp gesture goes inside the chord, and the other voices arrange themselves around it. Double tap: barbershop chords. Good for a choir or strings. From Gen 3 presets."
+    },
+    {
+     "bank": 3,
+     "name": "Barry Harris",
+     "hue": 90,
+     "blurb": "The harp chooses the chord: each string gives a four-note block with that note on top. Mod knob: what striking the same string again does. Chords are as loud as your harp touch. Double tap: ordinary sixth chords. From Acoustic Piano."
+    },
+    {
+     "bank": 4,
+     "name": "Autoharp",
+     "hue": 120,
+     "blurb": "Strings play the chord's own notes and sound as you lift, then ring for about four seconds. Double tap: they sound as you touch. Good for a harp or a plucked sound. From Folk & Americana."
+    },
+    {
+     "bank": 5,
+     "name": "Travis Guitar",
+     "hue": 150,
+     "blurb": "Hammer-ons, palm mute, and strums that are louder the faster they go. Rhythm mode picks a Travis pattern. Double tap: up two semitones, like a capo. Good for a guitar: set your synth an octave down. From Folk & Americana."
+    },
+    {
+     "bank": 6,
+     "name": "Slow Strum",
+     "hue": 180,
+     "blurb": "Each chord is rolled, one note after another. Modifier + chord knob: how slowly, down to all at once. The harp plays the chord's own notes. Double tap: a scale that suits the chord. New for this set, made from Concert Grand."
+    },
+    {
+     "bank": 7,
+     "name": "Chromatic Harp",
+     "hue": 210,
+     "blurb": "The harp's twelve strings are the twelve semitones, whatever chord is held. Double tap: the chord's own notes. New for this set, made from Concert Grand."
+    },
+    {
+     "bank": 8,
+     "name": "Kora",
+     "hue": 240,
+     "blurb": "A seven-note scale on the harp that stays put while the chords change, and a picked rhythm. Double tap: another scale. Good for a harp, kora or marimba. From World."
+    },
+    {
+     "bank": 9,
+     "name": "Berlin School",
+     "hue": 270,
+     "blurb": "A sequencer: hold a chord in rhythm mode and it runs through a step pattern. Mod knob: how long each note is held. Drums go out on port 1, channel 10, with MIDI clock. Double tap: the looper. From Synth."
+    },
+    {
+     "bank": 10,
+     "name": "Boombox 808",
+     "hue": 300,
+     "blurb": "Finger drums: the harp's strings are a General MIDI drum kit, on port 1, channel 10. Chords stay on the buttons. Rhythm mode adds a beat, with MIDI clock. Double tap: the looper. From Synth."
+    },
+    {
+     "bank": 11,
+     "name": "Theremin MPE",
+     "hue": 330,
+     "blurb": "The harp is a sliding ribbon with pressure. Needs a synth set to MPE: every voice has its own channel. Modifier + harp knob: how strongly it holds to notes. Double tap: chromatic. From Synth."
+    }
+   ]
   }
  ]
 }
